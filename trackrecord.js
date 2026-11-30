@@ -1,7 +1,7 @@
 /* Trackrecord — liest window.TRACKRECORD (Monate), window.TRACKRECORD_JAHRE (Kalenderjahre)
    und window.TRACKRECORD_TAGE (kumulierte Trefferquote in % je Tag, je Jahr neu beginnend) aus trackrecord-daten.js.
    Anzeige-Regeln: Monate zeigen Wetten, Treffer (mit Prozent) und Ø-Quote. Einsätze und Rendite gibt es auf der Homepage nicht.
-   Die Jahreskurve (Trefferquote) erscheint erst ab 100 Live-Wetten im Jahr.
+   Die Jahreskurve (Trefferquote mit Break-even) erscheint erst ab 100 Live-Wetten im Jahr.
    Startseite und Übersicht: Jahr + Monatstabelle. Monatsseiten: <div data-tr data-tr-monat="JJJJ-MM">.
    Diese Datei muss für neue Monate nicht angefasst werden. */
 (function () {
@@ -11,15 +11,20 @@
 
   var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
     "August", "September", "Oktober", "November", "Dezember"];
+  /* Fußnote zur Testphase. Live-Wetten: bis 30.11.2026 mit den Regeln vom 30.11.2026 berechnet (ab 18.09.).
+     Einzelspiele: eigene, ältere Testphase (bis 10.10.2026, Regeln vom 11.10.2026). */
   function fussnote(series) {
+    var einz = modus === "einzel", quelle = einz ? einzTage : tage;
     var rr = series.filter(function (x) { return x.rr; });
     /* Komplett als Testphase gerechneter Zeitraum (z. B. September): Zeitraum der ganzen Testphase nennen */
-    if (rr.length && rr.length === series.length) rr = tage.filter(function (x) { return x.rr; });
-    var von = jahre.length ? jahre[0].ab : "2026-09-01", bis = rr.length ? rr[rr.length - 1].d : "2026-10-10";
-    return "* " + dm(von) + "–" + dm(bis) + ": Testphase, mit den Regeln vom 11.10.2026 berechnet.";
+    if (rr.length && rr.length === series.length) rr = quelle.filter(function (x) { return x.rr; });
+    var bis = einz ? (rr.length ? rr[rr.length - 1].d : "2026-10-10") : "2026-11-30";
+    if (einz) return "* " + dm(einzJahre.length ? einzJahre[0].ab : "2026-09-01") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 11.10.2026 berechnet.";
+    return "* " + dm("2026-09-18") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 30.11.2026 berechnet. In dieser Zeit liefen andere Modelle; ihre Live-Ergebnisse stehen im Ergebnis-Kanal.";
   }
   var PFLICHT = "Alle Zahlen gelten bei gleichem Einsatz auf jede Live-Wette. Verlustserien gehören dazu.";
   var QUOTE_DEF = "Ø-Quote: Durchschnitt der Quoten aller gesetzten Live-Wetten im Zeitraum.";
+  var BREAKEVEN = "Break-even: Ab dieser Trefferquote (100 ÷ Ø-Quote) gleichen Treffer und Fehlschläge sich aus.";
   var HINWEIS = "Einsätze und Rendite: im Mitgliederkanal.";
 
   var data = (window.TRACKRECORD || [])
@@ -94,6 +99,10 @@
            '<text class="trk-ax trk-ax--live" x="' + (X(li - 0.5) + 8).toFixed(1) + '" y="' + (T + 14) + '">live</text>';
     } else if (li === 0) {
       g += '<text class="trk-ax trk-ax--live" x="' + (L + 8) + '" y="' + (T + 14) + '">live</text>';
+    }
+    if (isNum(be)) {
+      g += '<line class="trk-zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(be).toFixed(1) + '" y2="' + Y(be).toFixed(1) + '"/>' +
+           '<text class="trk-ax" x="' + (W - R + 8) + '" y="' + (Y(be) + 16).toFixed(1) + '">Break-even</text>';
     }
     g += '<polyline class="trk-curve" points="' + series.map(function (s, k) { return X(k).toFixed(1) + "," + Y(s.q).toFixed(1); }).join(" ") + '"/>';
     var last = series[n - 1], lx = X(n - 1), ly = Y(last.q);
@@ -280,10 +289,11 @@
         fnSeries = series;
         var ab = J.ab.slice(5) === "01-01" ? "" : " · ab " + dm(J.ab);
         var freigabe = series.length > 1;
+        var be = isNum(J.quote) && J.quote > 0 ? 100 / J.quote : null;
         hero = '<section class="trk-hero"><div class="trk-hero-head"><span class="trk-hero-title">Jahr ' + J.jahr + ab + ' · Stand ' + dmy(J.stand) +
           (star ? '<sup class="trk-star">*</sup>' : '') + '</span>' +
-          (freigabe ? '<span class="trk-hero-sub">Trefferquote kumuliert' + (isNum(J.quote) ? ' · Ø-Quote ' + de(J.quote, 2) : '') + '</span>' : '') + '</div>' +
-          (freigabe ? chart(series, "Kumulierte Trefferquote je Tag im Jahr " + J.jahr + ", Stand " + de(series[series.length - 1].q, 1) + " Prozent", W, null, J.wetten, J.treffer) : '') +
+          (freigabe ? '<span class="trk-hero-sub">Trefferquote kumuliert' + (be ? ' · Break-even ' + de(be, 1) + ' % bei Ø-Quote ' + de(J.quote, 2) : '') + '</span>' : '') + '</div>' +
+          (freigabe ? chart(series, "Kumulierte Trefferquote je Tag im Jahr " + J.jahr + ", Stand " + de(series[series.length - 1].q, 1) + " Prozent", W, be, J.wetten, J.treffer) : '') +
           nums({ wetten: J.wetten, treffer: J.treffer, quote: J.quote }) +
           (freigabe ? '' : '<p class="trk-foot">Die Jahreskurve folgt, sobald das Jahr 100 Live-Wetten hat.</p>') + '</section>';
         notes = series;
@@ -299,8 +309,8 @@
       (!fixed && !liste ? (star ? '<p class="trk-foot trk-foot--start">' + fussnote(fnSeries || []) + '</p>' : '') :
         '<p class="trk-foot trk-foot--kompakt">' + (liste && modus === "mr" ? "" :
           liste && modus === "einzel" ? (star ? fussnote(fnSeries || []) + ' ' : '') + EINZEL_HINWEIS + ' ' :
-          (star ? fussnote(fnSeries || []) + ' ' : '') + QUOTE_DEF + ' ' + HINWEIS + ' ' + PFLICHT + ' ') + '18+ · Keine Gewinngarantie</p>');
-    if (notes && notes.length > 1) bindCursor(notes, null);
+          (star ? fussnote(fnSeries || []) + ' ' : '') + QUOTE_DEF + ' ' + BREAKEVEN + ' ' + HINWEIS + ' ' + PFLICHT + ' ') + '18+ · Keine Gewinngarantie</p>');
+    if (notes && notes.length > 1) bindCursor(notes, (modus === "live" && J && isNum(J.quote) && J.quote > 0) ? 100 / J.quote : null);
     Array.prototype.forEach.call(body.querySelectorAll("[data-modus]"), function (b) {
       b.addEventListener("click", function () { modus = b.getAttribute("data-modus"); active = null; render(); });
     });
