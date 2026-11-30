@@ -20,7 +20,7 @@
     if (rr.length && rr.length === series.length) rr = quelle.filter(function (x) { return x.rr; });
     var bis = einz ? (rr.length ? rr[rr.length - 1].d : "2026-10-10") : "2026-11-30";
     if (einz) return "* " + dm(einzJahre.length ? einzJahre[0].ab : "2026-09-01") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 11.10.2026 berechnet.";
-    return "* " + dm("2026-09-18") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 30.11.2026 berechnet. In dieser Zeit liefen andere Modelle; ihre Live-Ergebnisse stehen im Ergebnis-Kanal.";
+    return "* " + dm("2026-09-18") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 30.11.2026 berechnet. Die einzelnen Signal-Posts aus dieser Zeit im Ergebnis-Kanal stammen von den damals laufenden Modellen.";
   }
   var PFLICHT = "Alle Zahlen gelten bei gleichem Einsatz auf jede Live-Wette. Verlustserien gehören dazu.";
   var QUOTE_DEF = "Ø-Quote: Durchschnitt der Quoten aller gesetzten Live-Wetten im Zeitraum.";
