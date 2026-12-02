@@ -392,12 +392,13 @@ window.TRACKRECORD_TAGE = [
   {"d": "2026-11-27", "q": 59.0, "rr": true},
   {"d": "2026-11-28", "q": 58.9, "rr": true},
   {"d": "2026-11-29", "q": 58.0, "rr": true},
-  {"d": "2026-11-30", "q": 58.0, "rr": true}
+  {"d": "2026-11-30", "q": 58.0, "rr": true},
+  {"d": "2026-12-01", "q": 58.0, "rr": false}
 ];
 
 /* Kalenderjahre: Wetten, Treffer, Ø-Quote; keine Einsätze/Rendite. */
 window.TRACKRECORD_JAHRE = [
-  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-11-30", "wetten": 262, "treffer": 152, "quote": 1.85, "rueckrechnung": true}
+  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-01", "wetten": 264, "treffer": 153, "quote": 1.85, "rueckrechnung": true}
 ];
 
 /* Einzelspiele zum Kombinieren: kumulierte Trefferquote je Tag (ohne Quote) und Kalenderjahre (Tipps, Treffer). Ein Jahr erscheint erst ab 100 Tipps. */
@@ -474,10 +475,11 @@ window.TRACKRECORD_EINZEL_TAGE = [
   {"d": "2026-11-27", "q": 76.3, "rr": false},
   {"d": "2026-11-28", "q": 75.7, "rr": false},
   {"d": "2026-11-29", "q": 75.8, "rr": false},
-  {"d": "2026-11-30", "q": 75.5, "rr": false}
+  {"d": "2026-11-30", "q": 75.5, "rr": false},
+  {"d": "2026-12-01", "q": 75.2, "rr": false}
 ];
 window.TRACKRECORD_EINZEL_JAHRE = [
-  {"jahr": 2026, "ab": "2026-09-15", "stand": "2026-11-30", "tipps": 302, "treffer": 228, "rueckrechnung": true}
+  {"jahr": 2026, "ab": "2026-09-15", "stand": "2026-12-01", "tipps": 306, "treffer": 230, "rueckrechnung": true}
 ];
 
 /* Money Race (Kalendertag): kumulierte Trefferquote je Tag und Kalenderjahre (Tipps, Treffer, Ø-Quote). Ein Jahr erscheint erst ab 100 Tipps. Keine Euro, keine Rendite. */
@@ -491,8 +493,9 @@ window.TRACKRECORD_MR_TAGE = [
   {"d": "2026-11-27", "q": 78.8},
   {"d": "2026-11-28", "q": 77.5},
   {"d": "2026-11-29", "q": 76.1},
-  {"d": "2026-11-30", "q": 75.4}
+  {"d": "2026-11-30", "q": 75.4},
+  {"d": "2026-12-01", "q": 75.0}
 ];
 window.TRACKRECORD_MR_JAHRE = [
-  {"jahr": 2026, "ab": "2026-11-20", "stand": "2026-11-30", "tipps": 203, "treffer": 153, "quote": 1.29, "verlustserie": 3}
+  {"jahr": 2026, "ab": "2026-11-20", "stand": "2026-12-01", "tipps": 212, "treffer": 159, "quote": 1.29, "verlustserie": 3}
 ];
