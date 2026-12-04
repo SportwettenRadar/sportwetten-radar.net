@@ -82,33 +82,32 @@
      letzter Wert als Punkt mit Beschriftung, Bereich ab Livestart hinterlegt. */
   function chart(series, label, W, be, wetten, treffer) {
     if (series.length < 2) return "";
-    var H = W < 520 ? 300 : Math.round(W * 0.46);
-    var L = 12, R = 84, T = 20, B = 32, n = series.length;
+    var H = W < 520 ? 260 : Math.round(W * 0.42);
+    var L = 10, R = 14, T = 42, B = 30, n = series.length;
     var sc = scale(series, be), lo = sc.lo, hi = sc.hi;
     function X(i) { return L + i / (n - 1) * (W - L - R); }
     function Y(v) { return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); }
     var g = "";
     for (var v = lo; v <= hi; v += 5) {
       g += '<line class="trk-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>' +
-           '<text class="trk-ax" x="' + (W - R + 8) + '" y="' + (Y(v) + 4).toFixed(1) + '">' + v + ' %</text>';
+           '<text class="trk-ax" x="' + (W - R) + '" y="' + (Y(v) - 5).toFixed(1) + '" text-anchor="end">' + v + ' %</text>';
     }
     var li = -1;
     for (var i = 0; i < n; i++) { if (!series[i].rr) { li = i; break; } }
     if (li > 0) {
       g += '<rect class="trk-live" x="' + X(li - 0.5).toFixed(1) + '" y="' + T + '" width="' + (W - R - X(li - 0.5)).toFixed(1) + '" height="' + (H - T - B) + '"/>' +
-           '<text class="trk-ax trk-ax--live" x="' + (X(li - 0.5) + 8).toFixed(1) + '" y="' + (T + 14) + '">live</text>';
+           '<text class="trk-ax trk-ax--live" x="' + (X(li - 0.5) - 5).toFixed(1) + '" y="' + (H - B - 30) + '" text-anchor="end">live</text>';
     } else if (li === 0) {
-      g += '<text class="trk-ax trk-ax--live" x="' + (L + 8) + '" y="' + (T + 14) + '">live</text>';
+      g += '<text class="trk-ax trk-ax--live" x="' + (L + 6) + '" y="' + (H - B - 30) + '">live</text>';
     }
     if (isNum(be)) {
       g += '<line class="trk-zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(be).toFixed(1) + '" y2="' + Y(be).toFixed(1) + '"/>' +
-           '<text class="trk-ax" x="' + (W - R + 8) + '" y="' + (Y(be) + 16).toFixed(1) + '">Break-even</text>';
+           '<text class="trk-ax trk-ax--be" x="' + (L + 2) + '" y="' + (Y(be) - 6).toFixed(1) + '">Break-even ' + de(be, 1) + ' %</text>';
     }
     g += '<polyline class="trk-curve" points="' + series.map(function (s, k) { return X(k).toFixed(1) + "," + Y(s.q).toFixed(1); }).join(" ") + '"/>';
     var last = series[n - 1], lx = X(n - 1), ly = Y(last.q);
     g += '<circle class="trk-dot" cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"/>' +
-         '<text class="trk-end" x="' + (lx - 12).toFixed(1) + '" y="' + Math.min(Math.max(ly, isNum(be) ? Y(be) : ly) + 28, H - B - 8).toFixed(1) + '" text-anchor="end">' +
-         de(last.q, 1) + ' % (' + treffer + ' von ' + wetten + ')</text>';
+         '<text class="trk-end" x="' + (W - R) + '" y="16" text-anchor="end">' + de(last.q, 1) + ' %<tspan class="trk-end-sub"> · ' + treffer + ' von ' + wetten + '</tspan></text>';
     var marks = [0];
     for (var k = 1; k < n - 8; k++) if (series[k].d.slice(8) === "01") marks.push(k);
     marks.push(n - 1);
@@ -129,7 +128,7 @@
     var svg = body.querySelector(".trk-svg");
     if (!svg) return;
     var W = parseFloat(svg.getAttribute("data-w")), H = parseFloat(svg.getAttribute("height")), n = series.length;
-    var L = 12, R = 84, T = 20, B = 32;
+    var L = 10, R = 14, T = 42, B = 30;
     var sc = scale(series, be), lo = sc.lo, hi = sc.hi;
     function X(i) { return L + i / (n - 1) * (W - L - R); }
     function Y(v) { return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); }
@@ -226,7 +225,7 @@
   function render() {
     var fixed = root.getAttribute("data-tr-monat");
     var liste = root.hasAttribute("data-tr-liste");
-    var W = Math.max(300, Math.min(960, body.clientWidth - 32 || 900));
+    var W = Math.max(260, Math.min(960, body.clientWidth - 34 || 900));
     var hero, star, notes = "", key = null, fnSeries, einzel = false, mrBe = null;
     if (!fixed && !liste && modus === "mr") {
       einzel = true;
