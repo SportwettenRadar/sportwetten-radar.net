@@ -126,7 +126,7 @@ body.premium::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
   .premium .sig-row .ok{text-align:right}
 }
 @media (max-width:640px){
-  .premium .nav-ig,.premium .nav a[href*="instagram"]{display:none}
+  .premium .nav-actions .nav-ig{display:none}
   .premium .hero-pills,.premium .hero .pills{flex-wrap:wrap}
 }
 @media (max-width:980px){
