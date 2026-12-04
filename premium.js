@@ -1,0 +1,62 @@
+/* Premium-Schicht (nur Startseite): Kennzahlen-Leiste aus den Trackrecord-Daten, Einblenden beim Scrollen.
+   Ohne JavaScript bleibt die Seite vollständig lesbar. Die Zahlen kommen aus window.TRACKRECORD_JAHRE (von der Automatik geschrieben). */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function de(n, k) { return n.toLocaleString("de-DE", { minimumFractionDigits: k, maximumFractionDigits: k }); }
+
+  // Kennzahlen-Leiste: erst ab 100 Live-Wetten im Jahr (wie die Jahreskurve)
+  var box = document.querySelector("[data-hero-stats]");
+  var jahre = (window.TRACKRECORD_JAHRE || []).slice().sort(function (a, b) { return a.jahr - b.jahr; });
+  var J = jahre.length ? jahre[jahre.length - 1] : null;
+  if (box && J && J.wetten >= 100 && J.quote > 0) {
+    var tq = J.treffer / J.wetten * 100, be = 100 / J.quote;
+    var ab = J.ab ? J.ab.split("-").reverse().slice(0, 2).join(".") + "." + J.ab.slice(0, 4) : "";
+    var cells = [
+      ["Live-Wetten" + (ab ? " seit " + ab + "*" : "*"), J.wetten, 0, ""],
+      ["Trefferquote", tq, 1, "%"],
+      ["Ø-Quote", J.quote, 2, ""],
+      ["Gewinnschwelle", be, 1, "%"]
+    ];
+    box.innerHTML = cells.map(function (c) {
+      return '<div><div class="k">' + c[0] + '</div><div class="v" data-n="' + c[1] + '" data-d="' + c[2] + '">' +
+        de(c[1], c[2]) + (c[3] ? "<small>" + c[3] + "</small>" : "") + "</div></div>";
+    }).join("");
+    box.hidden = false;
+    var fn = document.querySelector("[data-hero-fn]");
+    if (fn) fn.hidden = false;
+    if (!reduce && "IntersectionObserver" in window) {
+      var io0 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io0.disconnect();
+          box.querySelectorAll(".v").forEach(function (el) {
+            var to = parseFloat(el.getAttribute("data-n")), d = parseInt(el.getAttribute("data-d"), 10);
+            var small = el.querySelector("small"), suffix = small ? small.outerHTML : "", t0 = performance.now();
+            (function step(t) {
+              var p = Math.min(1, (t - t0) / 1100), v = to * (1 - Math.pow(1 - p, 3));
+              el.innerHTML = de(v, d) + suffix;
+              if (p < 1) requestAnimationFrame(step); else el.innerHTML = de(to, d) + suffix;
+            })(t0);
+          });
+        });
+      }, { threshold: 0.4 });
+      io0.observe(box);
+    }
+  }
+
+  // Einblenden beim Scrollen
+  if (!reduce && "IntersectionObserver" in window) {
+    var els = document.querySelectorAll(".premium .section-head, .premium .cards .card, .premium .step, .premium .price, .premium .promo, .premium .tr-section .trk, .premium .s-chart, .premium .about .split, .viz-press");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight) { if (!el.classList.contains("viz-press")) el.classList.add("rv"); io.observe(el); }
+      else el.classList.add("in");
+    });
+  } else {
+    document.querySelectorAll(".viz-press").forEach(function (el) { el.classList.add("in"); });
+  }
+})();
