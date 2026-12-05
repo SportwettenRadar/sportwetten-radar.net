@@ -21,10 +21,18 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Sportwetten Radar", "url": "https://sportwetten-radar.net/", "logo": "https://sportwetten-radar.net/assets/logo-icon.png", "email": "support@sportwetten-radar.net", "sameAs": ["https://t.me/sportwettenradar", "https://t.me/KILivewetten_bot", "https://www.youtube.com/channel/UCUcui2w74-f0lPbMWhV9l9w", "https://www.instagram.com/sportwetten_radar/", "https://www.tiktok.com/@sportwetten.radar"], "description": "Datenbasierte Live-Wetten-Analyse für Fußball per Telegram."}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Sportwetten Radar", "url": "https://sportwetten-radar.net/", "inLanguage": "de-DE"}]</script>
 <link rel="icon" href="assets/logo-ring-small.png" type="image/png">
 <link rel="stylesheet" href="style.css?v=202611242037">
-<link rel="stylesheet" href="premium.css?v=202612041500">
+<link rel="stylesheet" href="premium.css?v=202612060000">
+<link rel="stylesheet" href="seiten.css?v=202612060000">
+<link rel="stylesheet" href="stadion.css?v=202612060000">
+<script>/* 3D-Startseite: ruhige Ersatzversion bei „Bewegung reduzieren“, „Daten sparen“ oder wenn das 3D-Skript nicht startet */
+(function(d){try{var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,s=navigator.connection&&navigator.connection.saveData;if(m||s||/[?&]statisch\b/.test(location.search))d.classList.add("st-static");}catch(e){}
+setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.classList.add("st-static");},8000);})(document.documentElement);</script>
+<script nomodule>document.documentElement.classList.add("st-static");</script>
+
+<link rel="modulepreload" href="stadion.js?v=202612060000">
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"e60965c637f67cfd464d124c72f26885"})});</script>
 </head>
-<body class="premium">
+<body class="premium st">
 
 <nav class="nav">
   <div class="wrap">
@@ -47,44 +55,74 @@
   <div class="site-menu" id="site-menu" hidden></div>
 </nav>
 
-<header class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <div class="hero-brand">
-        <span class="brand-radar" aria-hidden="true"><span class="brand-sweep"></span><img src="assets/logo-ring-small.png" alt=""></span>
-        <span class="wordmark"><span class="w1">Sportwetten</span> <span class="w2">Radar</span></span>
+<div class="st-bg" aria-hidden="true"><canvas id="stadion"></canvas><div class="st-poster"></div><div class="st-vig"></div><div class="st-shade" id="st-shade"></div></div>
+
+<div id="szenen" class="szenen">
+  <div class="sz-pin">
+    <div class="sz-scrim" aria-hidden="true"></div>
+
+    <header class="sc" id="sc1">
+      <div class="sc-copy">
+        <span class="sc-live"><b aria-hidden="true"></b>Live-Wetten · Fußball · Telegram</span>
+        <h1>Spieldaten.<br>In Echtzeit<br><em>ausgewertet.</em></h1>
+        <p class="sc-lead">Druckphasen, Torchancen, Quoten: Sportwetten Radar wertet laufende Spiele in Echtzeit aus und schickt dir per Telegram eine Live-Wette, sobald die Zahlen eine Abweichung zeigen. Die Entscheidung bleibt bei dir.</p>
+        <div class="sc-ctas">
+          <a class="btn-primary btn-cta cta-start" href="https://t.me/KILivewetten_bot?start=warteliste" target="_blank" rel="noopener" data-after-href="https://t.me/KILivewetten_bot" data-after-text="Jetzt Mitglied werden →">Auf die Warteliste →<small class="pre-start">Start am 8. Januar 2027</small></a>
+          <a class="btn-live" href="https://t.me/sportwettenradar" target="_blank" rel="noopener">Ergebnis-Kanal auf Telegram</a>
+        </div>
+        <p class="sc-legal">18+ · Statistische Einschätzung, keine Gewinngarantie</p>
       </div>
-      <span class="eyebrow">Live-Wetten<span class="eb-sep" aria-hidden="true"></span>Fußball<span class="eb-sep" aria-hidden="true"></span>Telegram</span>
-      <h1>Spieldaten.<br>In Echtzeit <span>ausgewertet.</span></h1>
-      <p class="lead">Druckphasen, Torchancen, Quoten: Sportwetten Radar wertet laufende Spiele in Echtzeit aus und schickt dir per Telegram eine Live-Wette, sobald die Zahlen eine Abweichung zeigen, die unser Modell als auffällig einstuft. Jede Live-Wette beruht auf messbaren Spieldaten. Die Entscheidung bleibt bei dir.</p>
-      <div class="hero-actions">
-        <a class="btn-primary btn-cta cta-start" href="https://t.me/KILivewetten_bot?start=warteliste" target="_blank" rel="noopener" data-after-href="https://t.me/KILivewetten_bot" data-after-text="Jetzt Mitglied werden →">Auf die Warteliste →<small class="pre-start">Start am 8. Januar 2027</small></a>
-        <a class="btn-live" href="https://t.me/sportwettenradar" target="_blank" rel="noopener">Ergebnis-Kanal auf Telegram</a>
+      <a class="sc-hint" href="#produkt" aria-label="Weiter nach unten"><span>Scrollen</span><i aria-hidden="true"></i></a>
+    </header>
+
+    <section class="sc" id="sc2" aria-label="Daten">
+      <div class="sc-copy">
+        <span class="sc-eb">01 · Daten</span>
+        <h2>Jede Spielsekunde.<br><em>Jede Quote.</em></h2>
+        <p class="sc-lead">Druckphasen, Torschüsse und Marktquoten laufen in einem Modell zusammen, Minute für Minute.</p>
       </div>
-    </div>
-    <div class="ping-stage" aria-hidden="true">
-      <div class="ping-ring r3"></div>
-      <div class="ping-ring r2"></div>
-      <div class="ping-ring r1"></div>
-      <div class="ping-sweep"></div>
-      <img src="assets/logo-ring.png" alt="">
-    </div>
-    <div class="rad-stage" aria-hidden="true">
-      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false"><defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2ee6a6" stop-opacity=".16"/><stop offset=".7" stop-color="#2ee6a6" stop-opacity=".03"/><stop offset="1" stop-color="#2ee6a6" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="300" fill="url(#rg)"/><circle cx="300" cy="300" r="56" fill="none" stroke="#96b9d0" stroke-opacity="0.12" stroke-dasharray="2 6"/><circle cx="300" cy="300" r="112" fill="none" stroke="#96b9d0" stroke-opacity="0.12"/><circle cx="300" cy="300" r="168" fill="none" stroke="#96b9d0" stroke-opacity="0.12" stroke-dasharray="2 6"/><circle cx="300" cy="300" r="224" fill="none" stroke="#96b9d0" stroke-opacity="0.12"/><circle cx="300" cy="300" r="280" fill="none" stroke="#96b9d0" stroke-opacity="0.2"/><line x1="300" y1="300" x2="580.0" y2="300.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="542.5" y2="440.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="440.0" y2="542.5" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="300.0" y2="580.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="160.0" y2="542.5" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="57.5" y2="440.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="20.0" y2="300.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="57.5" y2="160.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="160.0" y2="57.5" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="300.0" y2="20.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="440.0" y2="57.5" stroke="#96b9d0" stroke-opacity=".07"/><line x1="300" y1="300" x2="542.5" y2="160.0" stroke="#96b9d0" stroke-opacity=".07"/><line x1="580.0" y1="300.0" x2="562.0" y2="300.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="578.5" y1="329.3" x2="570.5" y2="328.4" stroke="#96b9d0" stroke-opacity=".28"/><line x1="573.9" y1="358.2" x2="566.1" y2="356.6" stroke="#96b9d0" stroke-opacity=".28"/><line x1="566.3" y1="386.5" x2="558.7" y2="384.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="555.8" y1="413.9" x2="548.5" y2="410.6" stroke="#96b9d0" stroke-opacity=".28"/><line x1="542.5" y1="440.0" x2="526.9" y2="431.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="526.5" y1="464.6" x2="520.1" y2="459.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="508.1" y1="487.4" x2="502.1" y2="482.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="487.4" y1="508.1" x2="482.0" y2="502.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="464.6" y1="526.5" x2="459.9" y2="520.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="440.0" y1="542.5" x2="431.0" y2="526.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="413.9" y1="555.8" x2="410.6" y2="548.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="386.5" y1="566.3" x2="384.1" y2="558.7" stroke="#96b9d0" stroke-opacity=".28"/><line x1="358.2" y1="573.9" x2="356.6" y2="566.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="329.3" y1="578.5" x2="328.4" y2="570.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="300.0" y1="580.0" x2="300.0" y2="562.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="270.7" y1="578.5" x2="271.6" y2="570.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="241.8" y1="573.9" x2="243.4" y2="566.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="213.5" y1="566.3" x2="215.9" y2="558.7" stroke="#96b9d0" stroke-opacity=".28"/><line x1="186.1" y1="555.8" x2="189.4" y2="548.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="160.0" y1="542.5" x2="169.0" y2="526.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="135.4" y1="526.5" x2="140.1" y2="520.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="112.6" y1="508.1" x2="118.0" y2="502.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="91.9" y1="487.4" x2="97.9" y2="482.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="73.5" y1="464.6" x2="79.9" y2="459.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="57.5" y1="440.0" x2="73.1" y2="431.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="44.2" y1="413.9" x2="51.5" y2="410.6" stroke="#96b9d0" stroke-opacity=".28"/><line x1="33.7" y1="386.5" x2="41.3" y2="384.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="26.1" y1="358.2" x2="33.9" y2="356.6" stroke="#96b9d0" stroke-opacity=".28"/><line x1="21.5" y1="329.3" x2="29.5" y2="328.4" stroke="#96b9d0" stroke-opacity=".28"/><line x1="20.0" y1="300.0" x2="38.0" y2="300.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="21.5" y1="270.7" x2="29.5" y2="271.6" stroke="#96b9d0" stroke-opacity=".28"/><line x1="26.1" y1="241.8" x2="33.9" y2="243.4" stroke="#96b9d0" stroke-opacity=".28"/><line x1="33.7" y1="213.5" x2="41.3" y2="215.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="44.2" y1="186.1" x2="51.5" y2="189.4" stroke="#96b9d0" stroke-opacity=".28"/><line x1="57.5" y1="160.0" x2="73.1" y2="169.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="73.5" y1="135.4" x2="79.9" y2="140.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="91.9" y1="112.6" x2="97.9" y2="118.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="112.6" y1="91.9" x2="118.0" y2="97.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="135.4" y1="73.5" x2="140.1" y2="79.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="160.0" y1="57.5" x2="169.0" y2="73.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="186.1" y1="44.2" x2="189.4" y2="51.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="213.5" y1="33.7" x2="215.9" y2="41.3" stroke="#96b9d0" stroke-opacity=".28"/><line x1="241.8" y1="26.1" x2="243.4" y2="33.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="270.7" y1="21.5" x2="271.6" y2="29.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="300.0" y1="20.0" x2="300.0" y2="38.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="329.3" y1="21.5" x2="328.4" y2="29.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="358.2" y1="26.1" x2="356.6" y2="33.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="386.5" y1="33.7" x2="384.1" y2="41.3" stroke="#96b9d0" stroke-opacity=".28"/><line x1="413.9" y1="44.2" x2="410.6" y2="51.5" stroke="#96b9d0" stroke-opacity=".28"/><line x1="440.0" y1="57.5" x2="431.0" y2="73.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="464.6" y1="73.5" x2="459.9" y2="79.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="487.4" y1="91.9" x2="482.0" y2="97.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="508.1" y1="112.6" x2="502.1" y2="118.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="526.5" y1="135.4" x2="520.1" y2="140.1" stroke="#96b9d0" stroke-opacity=".28"/><line x1="542.5" y1="160.0" x2="526.9" y2="169.0" stroke="#96b9d0" stroke-opacity=".28"/><line x1="555.8" y1="186.1" x2="548.5" y2="189.4" stroke="#96b9d0" stroke-opacity=".28"/><line x1="566.3" y1="213.5" x2="558.7" y2="215.9" stroke="#96b9d0" stroke-opacity=".28"/><line x1="573.9" y1="241.8" x2="566.1" y2="243.4" stroke="#96b9d0" stroke-opacity=".28"/><line x1="578.5" y1="270.7" x2="570.5" y2="271.6" stroke="#96b9d0" stroke-opacity=".28"/><g class="rad-sweep"><path d="M300,300 L464.6,73.5 A280,280 0 0 1 580.0,300.0 Z" fill="#2ee6a6" fill-opacity=".10"/><line x1="300" y1="300" x2="580" y2="300" stroke="#2ee6a6" stroke-width="1.5" stroke-opacity=".9"/></g><g class="rad-hot"><circle cx="424.4" cy="216.1" r="22" fill="#2ee6a6" fill-opacity=".10"/><circle cx="424.4" cy="216.1" r="13" fill="none" stroke="#2ee6a6" stroke-opacity=".6"/></g><circle cx="424.4" cy="216.1" r="4.5" fill="#2ee6a6"/><circle cx="113.8" cy="192.5" r="2.6" fill="#8ba6b8" fill-opacity=".55"/><circle cx="391.9" cy="377.1" r="2.6" fill="#8ba6b8" fill-opacity=".55"/><circle cx="203.8" cy="481.0" r="2.6" fill="#8ba6b8" fill-opacity=".55"/><circle cx="210.7" cy="267.5" r="2.6" fill="#8ba6b8" fill-opacity=".55"/><circle cx="257.5" cy="58.7" r="2.6" fill="#8ba6b8" fill-opacity=".55"/><circle cx="521.8" cy="219.3" r="2.6" fill="#8ba6b8" fill-opacity=".55"/><circle cx="300" cy="300" r="26" fill="#07121a" stroke="#2ee6a6" stroke-opacity=".5"/><circle cx="300" cy="300" r="6" fill="#2ee6a6"/><circle cx="300" cy="300" r="40" fill="none" stroke="#2ee6a6" stroke-opacity=".18"/></svg>
-      <div class="sig-card">
-        <div class="sig-top"><span><img src="assets/logo-ring-small.png" alt="">Sportwetten Radar</span><em>Beispielansicht</em></div>
-        <div class="sig-m"><b>Live-Wette</b> · Über 2,5 Tore<br><span>Heim – Gast · 1:1 · Minute 68</span></div>
-        <div style="margin-top:12px"><div class="sig-row"><span>Quote</span><span style="font-family:var(--font-mono)">1,85</span></div>
-        <div class="sig-row"><span>Analyse</span><span class="ok">Abweichung erkannt</span></div></div>
-        <div class="sig-fn">Statistische Einschätzung, keine Garantie.</div>
+      <div class="sc-chips">
+        <div class="sc-chip" id="c1"><div class="k"><span>Druckphase · Heim</span><span>Beispiel</span></div><div class="v">74<small>/ 100</small></div><div class="bar"><i style="width:74%"></i></div></div>
+        <div class="sc-chip" id="c2"><div class="k"><span>Torschüsse · 60.–68.</span><span>Beispiel</span></div><div class="v">5<small>davon 3 aufs Tor</small></div>
+          <svg class="spark" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L25 28 L50 31 L75 22 L100 24 L125 14 L150 16 L175 6 L200 9 L200 38 L0 38Z" fill="rgba(46,230,166,.12)"/><path d="M0 30 L25 28 L50 31 L75 22 L100 24 L125 14 L150 16 L175 6 L200 9" fill="none" stroke="#2ee6a6" stroke-width="2"/></svg></div>
+        <div class="sc-chip" id="c3"><div class="k"><span>Quote · Über 2,5 Tore</span><span>Beispiel</span></div><div class="v">1,85<small>Markt</small></div><div class="bar"><i style="width:54%;background:linear-gradient(90deg,#4fc3f7,#9ad8ff)"></i></div></div>
       </div>
-    </div>
+    </section>
+
+    <section class="sc" id="sc3" aria-label="Meldung">
+      <div class="sc-copy">
+        <span class="sc-eb">02 · Meldung</span>
+        <h2>Abweichung erkannt.<br><em>Meldung per Telegram.</em></h2>
+        <p class="sc-lead">Liegen Spielverlauf und Markteinschätzung auseinander, bekommst du die Live-Wette mit Quote und Spielstand, ohne selbst Spiele zu verfolgen.</p>
+      </div>
+      <div class="sc-phone" id="ph" aria-hidden="true"><span class="tag">Beispielansicht</span><div class="scr"><div class="isl"></div>
+        <div class="tg-h"><img src="assets/logo-ring-small.png" alt=""><div><b>Sportwetten Radar</b><span>Bot · online</span></div></div>
+        <div class="tg-b">
+          <div class="msg old"><div class="t">Ergebnis</div><h4>Treffer ✓</h4><div class="r"><span>Über 1,5 Tore · 2:1</span><b>1,72</b></div></div>
+          <div class="msg" id="m2"><div class="t">Live-Wette</div><h4>Über 2,5 Tore</h4>
+            <div class="r"><span>Heim – Gast</span><b>1:1</b></div><div class="r"><span>Minute</span><b>68′</b></div><div class="r"><span>Quote</span><b>1,85</b></div>
+            <div class="f">Statistische Einschätzung, keine Garantie</div></div>
+        </div></div></div>
+    </section>
+
+    <section class="sc" id="sc4" aria-label="Trackrecord">
+      <div class="sc-copy">
+        <span class="sc-eb">03 · Trackrecord</span>
+        <h2>Offen. <em>Jede Wette zählt.</em></h2>
+        <div data-sc4 hidden>
+          <div class="sc-big"><span data-count="0" data-dec="1" data-sc4-tq>0</span><small> %</small></div>
+          <div class="sc-kv"><div>Live-Wetten*<b data-count="0" data-sc4-w>0</b></div><div>Treffer<b data-sc4-t>0</b></div><div>Ø-Quote<b data-sc4-q>–</b></div><div class="w">Gewinnschwelle<b data-sc4-be>–</b></div></div>
+          <p class="sc-fn">* <span data-sc4-stand></span>Enthält die Testphase 18.09.–30.11.2026 (mit den Regeln vom 30.11.2026 berechnet) und ab 01.12.2026 jede verschickte Live-Wette. Vergangene Ergebnisse sind kein Versprechen für die Zukunft.</p>
+        </div>
+        <a class="sc-more" href="#trackrecord">Alle Monate im Trackrecord ↓</a>
+      </div>
+    </section>
+
+    <div class="sc-idx" aria-hidden="true"><i>Spiel</i><i>Daten</i><i>Meldung</i><i>Trackrecord</i></div>
   </div>
-  <div class="wrap">
-    <div class="hero-stats" data-hero-stats hidden></div>
-    <p class="hero-fn" data-hero-fn hidden>* Enthält die Testphase 18.09.–30.11.2026 (mit den Regeln vom 30.11.2026 berechnet) und ab dem 01.12.2026 jede verschickte Live-Wette. Vergangene Ergebnisse sind kein Versprechen für die Zukunft. Wetten kann Geld kosten. Ab 18. Hilfe: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a></p>
-  </div>
-</header>
+</div>
+
+<div class="st-content">
 
 <section id="produkt">
   <div class="wrap">
@@ -361,12 +399,15 @@
     </div>
   </div>
 </footer>
+</div>
 
 <script src="trackrecord-daten.js?v=202612051021"></script>
 <script src="trackrecord.js?v=202612041500"></script>
 <script src="saison.js?v=20261124"></script>
 <script src="start.js"></script>
 <script src="menu.js?v=4"></script>
-<script src="premium.js?v=202612041200"></script>
+<script src="seiten.js?v=202612060000"></script>
+<script src="premium.js?v=202612060000"></script>
+<script type="module" src="stadion.js?v=202612060000"></script>
 </body>
 </html>
