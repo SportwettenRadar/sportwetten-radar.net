@@ -45,6 +45,22 @@
     }
   }
 
+
+  // Szene 4 (3D-Startseite): Jahreszahlen der Live-Wetten, erst ab 100 Wetten
+  (function () {
+    var el = document.querySelector("[data-sc4]");
+    if (!el || !J || J.wetten < 100 || !(J.quote > 0)) return;
+    var q2 = Math.round(J.quote * 100) / 100, tq = J.treffer / J.wetten * 100, be = Math.round(1000 / q2) / 10;
+    var set = function (sel, v) { var e = el.querySelector(sel); if (e) e.firstChild ? (e.firstChild.nodeValue = v) : (e.textContent = v); return e; };
+    var a = set("[data-sc4-tq]", de(tq, 1)); a.setAttribute("data-count", tq.toFixed(3));
+    var w = set("[data-sc4-w]", String(J.wetten)); w.setAttribute("data-count", J.wetten);
+    set("[data-sc4-t]", String(J.treffer));
+    set("[data-sc4-q]", de(q2, 2));
+    set("[data-sc4-be]", de(be, 1) + " %");
+    if (J.stand) set("[data-sc4-stand]", "Stand " + J.stand.split("-").reverse().join(".") + ". ");
+    el.hidden = false;
+  })();
+
   // Einblenden beim Scrollen
   if (!reduce && "IntersectionObserver" in window) {
     var els = document.querySelectorAll(".premium .section-head, .premium .cards .card, .premium .step, .premium .price, .premium .promo, .premium .tr-section .trk, .premium .s-chart, .premium .about .split, .viz-press");
