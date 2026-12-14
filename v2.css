@@ -1,0 +1,96 @@
+/* Sportwetten Radar · Feinschliff 2 (14.12.2026)
+   Wird auf allen Seiten als letzte Stildatei geladen.
+   Ziele: echte Fotos, eigene Überschriftenschrift, keine Verlaufswörter, weniger Glas,
+   Kleingedrucktes besser lesbar, Mono nur noch für Zahlen. */
+
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2")}
+
+:root{--font-mono:"Inter",-apple-system,"Segoe UI",sans-serif;--font-head:"Schibsted Grotesk","Inter",-apple-system,"Segoe UI",sans-serif;--text-muted:#a3b7c6;--text-faint:#7d95a6;--s-fa:#7d95a6;--s-mu:#a3b7c6}
+
+/* ---------- 1 · Überschriften: eigene Schrift, ruhig, ohne Verlauf ---------- */
+h1,h2,h3,
+.szenen h1,.szenen h2,
+.premium .section-head h2,
+.legal-header h1,.legal-doc h2,
+.premium .price-amount,.sc-big,
+.premium .trk-hero-title{font-family:var(--font-head)!important;letter-spacing:-.022em!important}
+.szenen h1,.szenen h2{font-weight:600}
+.premium .section-head h2{font-weight:600}
+
+.szenen h2 em,.hero h1 span,.grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+/* nur ein Akzentwort auf der ganzen Startseite */
+.szenen h1 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#2ee6a6!important;-webkit-text-fill-color:#2ee6a6!important}
+.sc-big{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f4f8fa!important;-webkit-text-fill-color:#f4f8fa!important}
+
+/* ---------- 2 · Labels: kein Mono, keine Nummern, Linie statt Leuchtpunkt ---------- */
+.eyebrow,.sc-eb,.legal-header .eyebrow{font-family:var(--font-body)!important;font-size:13px!important;font-weight:500;letter-spacing:.04em!important;text-transform:none!important}
+.premium .section-head .eyebrow::before,.sc-eb::before{content:none!important}
+.eyebrow::before{width:22px!important;height:1px!important;border-radius:0!important;box-shadow:none!important;background:currentColor!important;opacity:.7}
+.premium .section-head .eyebrow{color:var(--accent)!important;letter-spacing:.04em!important}
+.premium .section-head .eyebrow::after{content:"";display:none}
+.sc-eb{display:inline-flex;align-items:center;gap:10px}
+.sc-eb::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7;order:-1}
+
+/* ---------- 3 · Kleingedrucktes: größer, heller ---------- */
+.fineprint,.sc-fn,.trk-foot,.s-foot,.premium .price-note,.legal-doc .back-link{font-size:13.5px!important;line-height:1.6!important;color:var(--text-muted)!important}
+.sc-chip .k,.viz-cap,.hero-stats .k,.premium .price-term,.sig-top em,.s-title,.s-hint{font-family:var(--font-body)!important;letter-spacing:.03em!important;text-transform:none!important;font-size:12.5px!important}
+.premium .price-term{font-size:13px!important;font-weight:500}
+.premium .trk-ax,.s-axis{font-family:var(--font-body)}
+
+/* ---------- 4 · Karten: weniger Glas, weniger Rundung ---------- */
+.premium .cards .card{background:#0c1c29!important;border-radius:12px!important;box-shadow:none!important}
+.premium .price-card,.premium .price{border-radius:12px!important;box-shadow:none!important}
+.sc-chip{border-radius:10px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important}
+.highlight-box{border-radius:10px!important}
+
+/* ---------- 5 · Fehler: Break-even-Beschriftung, ↑-Knopf ---------- */
+.premium .trk-ax--be{paint-order:stroke;stroke:#0b1b27;stroke-width:5px;stroke-linejoin:round}
+@media (max-width:760px){.to-top{display:none!important}}
+
+/* ---------- 6 · Fotos ---------- */
+.foto-band{position:relative;display:flex;align-items:flex-end;min-height:88vh;min-height:88svh;background:#05101a;overflow:hidden;isolation:isolate}
+.foto-band picture,.foto-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.foto-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg,#0a1620) 0%,rgba(7,18,26,.15) 22%,rgba(7,18,26,.2) 55%,rgba(7,18,26,.92) 88%,var(--bg,#0a1620) 100%)}
+.foto-band .wrap{padding-bottom:12vh;width:100%}
+.foto-band .fb-kicker{font-size:13px;font-weight:500;letter-spacing:.04em;color:#2ee6a6;display:inline-flex;align-items:center;gap:10px}
+.foto-band .fb-kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.foto-band blockquote{margin:18px 0 0;font-family:var(--font-head);font-weight:600;font-size:clamp(34px,5.2vw,68px);line-height:1.04;letter-spacing:-.03em;color:#f4f8fa;max-width:15ch}
+.foto-band p{margin:22px 0 0;max-width:46ch;color:#c3d3dd;font-size:17px;line-height:1.6}
+
+/* Foto-Kopf über einem Abschnitt (Startseite, Trackrecord) */
+.foto-kopf{position:relative;height:clamp(240px,44vh,460px);overflow:hidden;background:#05101a}
+.foto-kopf picture,.foto-kopf img{width:100%;height:100%;object-fit:cover;display:block}
+.foto-kopf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg,#0a1620) 0%,rgba(10,22,32,0) 30%,rgba(10,22,32,0) 60%,var(--bg,#0a1620) 100%)}
+
+/* Unterseiten: Kopfbild hinter Überschrift */
+.legal-header{position:relative;overflow:hidden;isolation:isolate}
+.legal-header .kopf-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.62}
+.legal-header .kopf-foto+.kopf-schleier{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,18,26,.96) 0%,rgba(7,18,26,.82) 45%,rgba(7,18,26,.35) 100%),linear-gradient(180deg,rgba(7,18,26,0) 55%,var(--s-bg,#07121a) 100%)}
+@media (max-width:760px){
+  .legal-header .kopf-foto+.kopf-schleier{background:linear-gradient(180deg,rgba(7,18,26,.55) 0%,rgba(7,18,26,.86) 70%,var(--s-bg,#07121a) 100%)}
+  .foto-band{min-height:82svh}
+  .foto-band blockquote{font-size:clamp(32px,9.6vw,44px)}
+  .foto-band p{font-size:16px}
+}
+
+/* ---------- 7 · Startseite am Handy kürzer ---------- */
+@media (max-width:760px){
+  .s-foot{display:none}
+  .s-tip br{display:none}
+  .about .stat-row{padding:12px 0}
+}
+.legal-header:has(.kopf-foto){padding:110px 0 80px!important;border-bottom:0}
+@media (max-width:760px){.legal-header:has(.kopf-foto){padding:120px 0 40px!important}}
+
+/* Mono-Schrift ersetzt: Labels in Inter, Zahlen mit gleich breiten Ziffern */
+.sc-big,.sc-kv b,.premium .price-amount,.trk-nums dd,.sc-chip .v,.premium .trk-ax,.s-axis{font-variant-numeric:tabular-nums}
+.sc-big{letter-spacing:-.045em!important}
+.sc-kv,.sc-kv>div{font-family:var(--font-body)!important;letter-spacing:.03em!important}.sc-kv>div{font-size:12px!important}
+.foto-band::after{background:linear-gradient(180deg,var(--bg,#0a1620) 0%,rgba(7,18,26,.25) 20%,rgba(7,18,26,.45) 50%,rgba(7,18,26,.93) 82%,var(--bg,#0a1620) 100%)}
+/* Zahlen bleiben in Inter (engere Ziffern, Komma sitzt) */
+.sc-big,.premium .price-amount{font-family:var(--font-body)!important}
+.sc-big{letter-spacing:-.06em!important}
+.premium .price-amount{letter-spacing:-.04em!important}
+.szenen h2{letter-spacing:-.03em!important}

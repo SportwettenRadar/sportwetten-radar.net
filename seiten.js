@@ -1,3 +1,26 @@
+/* Kopfbild der Unterseiten (14.12.2026): echtes Foto hinter der Überschrift, rein dekorativ */
+(function () {
+  "use strict";
+  var head = document.querySelector(".legal-header");
+  if (!head || head.querySelector(".kopf-foto")) return;
+  var p = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  if (/^(agb|impressum|datenschutz|widerrufen|kuendigen)$/.test(p)) return;
+  var bild;
+  if (/^monatsbericht/.test(p)) bild = "mast";
+  else if (/^(risikohinweis|verlustserien|warnsignale-spielsucht|budget-sportwetten-festlegen)$/.test(p)) bild = "nebel";
+  else {
+    var reihe = ["netz", "rasen", "tribuene", "eckfahne", "flutlicht"], h = 0;
+    for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+    bild = reihe[h % reihe.length];
+  }
+  var mobil = matchMedia("(max-width:760px)").matches;
+  var img = document.createElement("img");
+  img.className = "kopf-foto"; img.alt = ""; img.decoding = "async";
+  img.src = "assets/fotos/" + bild + (mobil ? "-hoch" : "-quer") + ".webp";
+  var schleier = document.createElement("span"); schleier.className = "kopf-schleier";
+  head.insertBefore(schleier, head.firstChild); head.insertBefore(img, schleier);
+})();
+
 /* Sportwetten Radar · Unterseiten: Inhaltsverzeichnis, Lesefortschritt, Link-Listen (Stand 06.12.2026).
    Ohne JavaScript bleibt jede Seite vollständig lesbar. */
 (function () {
