@@ -152,15 +152,15 @@ footer.mit-foto{overflow:hidden}
 .premium .cards .card{display:flex;flex-direction:column}
 .premium .cards .card>.viz{margin-top:auto;padding-top:22px}
 /* Money Race: Step-Leiste */
-.steps{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}
-.steps::before{content:"";position:absolute;left:17px;right:17px;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,#2ee6a6 0 50%,rgba(150,185,208,.18) 50% 100%)}
-.steps li{position:relative;z-index:1}
-.steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:600 13px/1 var(--font-body);font-variant-numeric:tabular-nums;color:#7d95a6;background:#0c1c29;border:1px solid rgba(150,185,208,.25)}
-.steps .ok b{color:#04120d;background:#2ee6a6;border-color:#2ee6a6}
-.steps .live b{color:#2ee6a6;border:2px solid #2ee6a6;box-shadow:0 0 0 6px rgba(46,230,166,.12)}
-.steps .live b::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(46,230,166,.5);animation:stepPuls 2.4s ease-out infinite}
+.mr-steps{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}
+.mr-steps::before{content:"";position:absolute;left:17px;right:17px;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,#2ee6a6 0 50%,rgba(150,185,208,.18) 50% 100%)}
+.mr-steps li{position:relative;z-index:1}
+.mr-steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:600 13px/1 var(--font-body);font-variant-numeric:tabular-nums;color:#7d95a6;background:#0c1c29;border:1px solid rgba(150,185,208,.25)}
+.mr-steps .ok b{color:#04120d;background:#2ee6a6;border-color:#2ee6a6}
+.mr-steps .live b{color:#2ee6a6;border:2px solid #2ee6a6;box-shadow:0 0 0 6px rgba(46,230,166,.12)}
+.mr-steps .live b::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(46,230,166,.5);animation:stepPuls 2.4s ease-out infinite}
 @keyframes stepPuls{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
-@media (prefers-reduced-motion:reduce){.steps .live b::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.mr-steps .live b::after{animation:none}}
 .viz-steps .viz-cap,.viz-slip .viz-cap{margin-top:12px;display:flex;justify-content:space-between}
 /* Einzelspiele: Wettschein */
 .slip{list-style:none;margin:0;padding:6px 0;border:1px solid rgba(150,185,208,.16);border-radius:10px;background:rgba(6,16,24,.5)}
