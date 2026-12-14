@@ -1,6 +1,6 @@
 /* Trackrecord — liest window.TRACKRECORD (Monate), window.TRACKRECORD_JAHRE (Kalenderjahre)
    und window.TRACKRECORD_TAGE (kumulierte Trefferquote in % je Tag, je Jahr neu beginnend) aus trackrecord-daten.js.
-   Anzeige-Regeln: Monate zeigen Wetten, Treffer (mit Prozent) und Ø-Quote. Einsätze und Rendite gibt es auf der Homepage nicht.
+   Anzeige-Regeln: Monate zeigen Wetten, Treffer (mit Prozent) und Ø-Quote. Eine Rendite gibt es nirgends (jeder rechnet sie mit seinen eigenen Quoten selbst).
    Die Jahreskurve (Trefferquote mit Break-even) erscheint erst ab 100 Live-Wetten im Jahr.
    Startseite und Übersicht: Jahr + Monatstabelle. Monatsseiten: <div data-tr data-tr-monat="JJJJ-MM">.
    Diese Datei muss für neue Monate nicht angefasst werden. */
@@ -11,21 +11,21 @@
 
   var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
     "August", "September", "Oktober", "November", "Dezember"];
-  /* Fußnote zur Testphase. Live-Wetten: bis 30.11.2026 mit den Regeln vom 30.11.2026 berechnet (ab 18.09.).
-     Einzelspiele: eigene, ältere Testphase (bis 10.10.2026, Regeln vom 11.10.2026). */
+  /* Fußnote für nachträglich berechnete Zeiträume. Live-Wetten: 18.09.–30.11.2026.
+     Einzelspiele: bis 10.10.2026. Kein Modellbezug, keine Regeln/Daten von Modellen nennen. */
   function fussnote(series) {
     var einz = modus === "einzel", quelle = einz ? einzTage : tage;
     var rr = series.filter(function (x) { return x.rr; });
-    /* Komplett als Testphase gerechneter Zeitraum (z. B. September): Zeitraum der ganzen Testphase nennen */
+    /* Komplett nachträglich berechneter Zeitraum (z. B. September): Zeitraum der ganzen Testphase nennen */
     if (rr.length && rr.length === series.length) rr = quelle.filter(function (x) { return x.rr; });
     var bis = einz ? (rr.length ? rr[rr.length - 1].d : "2026-10-10") : "2026-11-30";
-    if (einz) return "* " + dm(einzJahre.length ? einzJahre[0].ab : "2026-09-01") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 11.10.2026 berechnet.";
-    return "* " + dm("2026-09-18") + "–" + dm(bis) + ": Testphase, mit den Regeln vom 30.11.2026 berechnet. Die einzelnen Signal-Posts aus dieser Zeit im Ergebnis-Kanal stammen von den damals laufenden Modellen.";
+    if (einz) return "* " + dm(einzJahre.length ? einzJahre[0].ab : "2026-09-01") + "–" + dm(bis) + ": nachträglich berechnet, nicht live verschickt.";
+    return "* " + dm("2026-09-18") + "–" + dm(bis) + ": nachträglich berechnet, nicht live verschickt.";
   }
-  var PFLICHT = "Alle Zahlen gelten bei gleichem Einsatz auf jede Live-Wette. Verlustserien gehören dazu.";
+  var PFLICHT = "Verlustserien gehören dazu.";
   var QUOTE_DEF = "Ø-Quote: Durchschnitt der Quoten aller gesetzten Live-Wetten im Zeitraum.";
   var BREAKEVEN = "Break-even: Ab dieser Trefferquote (100 ÷ Ø-Quote) gleichen Treffer und Fehlschläge sich aus.";
-  var HINWEIS = "Einsätze und Rendite: im Mitgliederkanal.";
+  var HINWEIS = "Eine Rendite zeigen wir nicht: Die Quote einer Meldung ist die Einstiegsquote, deine Rendite rechnest du mit deinen eigenen Wetten selbst.";
 
   var data = (window.TRACKRECORD || [])
     .filter(function (m) { return m && /^\d{4}-\d{2}$/.test(m.monat); })
@@ -36,10 +36,10 @@
   var einzTage = (window.TRACKRECORD_EINZEL_TAGE || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
   var mrTage = (window.TRACKRECORD_MR_TAGE || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
   var mrJahre = (window.TRACKRECORD_MR_JAHRE || []).slice().sort(function (a, b) { return a.jahr - b.jahr; });
-  var MR_HINWEIS = "Money Race: immer nur ein Tipp zur selben Zeit. Die Trefferquote gilt je Tipp, abgebrochene oder verschobene Tipps zählen wir getrennt und nicht als Treffer. Ein Tag läuft wie bei den Live-Wetten von 08:00 bis 08:00 Uhr. Einsätze und Rendite: im Mitgliederkanal. Verlustserien gehören dazu.";
+  var MR_HINWEIS = "Money Race: immer nur ein Tipp zur selben Zeit. Die Trefferquote gilt je Tipp, abgebrochene oder verschobene Tipps zählen wir getrennt und nicht als Treffer. Ein Tag läuft wie bei den Live-Wetten von 08:00 bis 08:00 Uhr. Verlustserien gehören dazu.";
   var MR_LEER = "Hier erscheinen die Ergebnisse von Money Race, sobald die Auswertung vorliegt. Die Jahreskurve folgt, sobald das Jahr 100 Tipps hat.";
   var einzJahre = (window.TRACKRECORD_EINZEL_JAHRE || []).slice().sort(function (a, b) { return a.jahr - b.jahr; });
-  var EINZEL_HINWEIS = "Die Trefferquote gilt je Einzelspiel. Eine Kombi gewinnt nur, wenn alle ihre Tipps treffen. Eine einheitliche Quote gibt es nicht, deshalb zeigen wir hier nur die Trefferquote. Einsätze und Rendite: im Mitgliederkanal.";
+  var EINZEL_HINWEIS = "Die Trefferquote gilt je Einzelspiel. Eine Kombi gewinnt nur, wenn alle ihre Tipps treffen. Eine einheitliche Quote gibt es nicht, deshalb zeigen wir hier nur die Trefferquote.";
   var modus = "live";
   if (root.hasAttribute("data-tr-liste")) {
     var hsh = (location.hash || "").replace("#", "");
@@ -60,7 +60,7 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function isNum(x) { return typeof x === "number"; }
 
-  /* Kennzahlen klein unter der Kurve: Wetten, Treffer (mit Prozent), Ø-Quote. Einsätze und Rendite gibt es hier nicht (nur in Telegram). */
+  /* Kennzahlen klein unter der Kurve: Wetten, Treffer (mit Prozent), Ø-Quote. Eine Rendite gibt es nirgends. */
   function nums(L) {
     var q = L.wetten > 0 ? L.treffer / L.wetten * 100 : 0;
     return '<dl class="trk-nums">' +
@@ -288,7 +288,7 @@
         fnSeries = series;
         var ab = J.ab.slice(5) === "01-01" ? "" : " · ab " + dm(J.ab);
         var freigabe = series.length > 1;
-        var be = isNum(J.quote) && J.quote > 0 ? 100 / J.quote : null;
+        var be = isNum(J.quote) && J.quote > 0 ? Math.round(1000 / (Math.round(J.quote * 100) / 100)) / 10 : null; /* wie Bot: 1 ÷ Ø-Quote, 1 Nachkommastelle */
         hero = '<section class="trk-hero"><div class="trk-hero-head"><span class="trk-hero-title">Jahr ' + J.jahr + ab + ' · Stand ' + dmy(J.stand) +
           (star ? '<sup class="trk-star">*</sup>' : '') + '</span>' +
           (freigabe ? '<span class="trk-hero-sub">Trefferquote kumuliert' + (be ? ' · Break-even ' + de(be, 1) + ' % bei Ø-Quote ' + de(J.quote, 2) : '') + '</span>' : '') + '</div>' +

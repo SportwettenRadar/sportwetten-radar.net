@@ -16,7 +16,7 @@
       ["Live-Wetten" + (ab ? " seit " + ab + "*" : "*"), J.wetten, 0, ""],
       ["Trefferquote", tq, 1, "%"],
       ["Ø-Quote", J.quote, 2, ""],
-      ["Gewinnschwelle", be, 1, "%"]
+      ["Break-even", Math.round(1000 / (Math.round(J.quote * 100) / 100)) / 10, 1, "%"]
     ];
     box.innerHTML = cells.map(function (c) {
       return '<div><div class="k">' + c[0] + '</div><div class="v" data-n="' + c[1] + '" data-d="' + c[2] + '">' +
