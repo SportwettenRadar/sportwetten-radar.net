@@ -94,3 +94,54 @@ h1,h2,h3,
 .sc-big{letter-spacing:-.06em!important}
 .premium .price-amount{letter-spacing:-.04em!important}
 .szenen h2{letter-spacing:-.03em!important}
+
+/* ---------- 8 · Bündigkeit: eine linke Kante für alles (14.12.2026) ----------
+   Inhaltskante = Container 1120 px mit 24 px Innenabstand, wie Navigation, Abschnitte und Footer. */
+:root{--kante:max(24px,calc((100vw - 1120px) / 2 + 24px))}
+@media (min-width:761px){
+  .sc-copy{left:var(--kante)!important}
+  .st-static .sc-copy{left:auto!important}
+  .st-static .sc{padding-left:var(--kante)!important;padding-right:var(--kante)!important}
+}
+@media (max-width:760px){
+  .sc-copy{left:24px!important;right:24px!important}
+  .st-static .sc-copy{left:auto!important;right:auto!important}
+  .st-static .sc{padding-left:24px!important;padding-right:24px!important}
+}
+/* Zeilenumbrüche: keine Einzelwörter in der letzten Zeile */
+h1,h2,h3,.foto-band blockquote,.szenen h1,.szenen h2{text-wrap:balance}
+p,li,.sc-lead{text-wrap:pretty}
+/* Einheitliche Kästen: gleicher Innenabstand, gleiche Rundung */
+.premium .cards .card,.mb-strip,.trk-hero,.highlight-box,.promo,.s-chart,.s-tip,.risk-box,.premium .price{padding:28px!important;border-radius:12px!important}
+.s-detail{border-radius:8px!important}
+@media (max-width:760px){
+  .premium .cards .card,.mb-strip,.trk-hero,.highlight-box,.promo,.s-chart,.s-tip,.risk-box,.premium .price{padding:20px!important}
+  .premium .price{padding:18px 16px!important}
+}
+
+/* ---------- 9 · Mehr Fotos (14.12.2026): Kartenbilder, Abschnitts-Hintergründe ---------- */
+.premium .cards .card{overflow:hidden}
+.card-foto{margin:-28px -28px 22px;height:150px;overflow:hidden;position:relative;background:#06101a}
+.card-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,41,0) 40%,#0c1c29 100%)}
+.premium .cards .card:hover .card-foto img{transform:scale(1.04)}
+.premium .cards-3>.card:first-child .card-foto{height:190px}
+@media (max-width:760px){.card-foto{margin:-20px -20px 18px;height:130px}.premium .cards-3>.card:first-child .card-foto{height:150px}}
+
+.mit-foto{position:relative;isolation:isolate}
+.sek-foto{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sek-foto img{width:100%;height:100%;object-fit:cover;display:block;opacity:.38}
+.sek-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(10,22,32,.55) 35%,rgba(10,22,32,.55) 65%,var(--bg) 100%)}
+#ablauf .sek-foto img{object-position:50% 100%;opacity:.45}
+.sek-foto--rechts{left:auto;width:55%}
+.sek-foto--rechts img{opacity:.5}
+.sek-foto--rechts::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,22,32,.35) 60%,rgba(10,22,32,.6) 100%),linear-gradient(180deg,var(--bg) 0%,rgba(10,22,32,0) 25%,rgba(10,22,32,0) 75%,var(--bg) 100%)}
+.risk-box.mit-foto{overflow:hidden}
+.risk-box .sek-foto img{opacity:.22}
+.risk-box .sek-foto::after{background:linear-gradient(90deg,rgba(26,14,16,.92) 0%,rgba(26,14,16,.55) 100%)}
+footer.mit-foto{overflow:hidden}
+.sek-foto--footer img{opacity:.16;object-position:50% 30%}
+.sek-foto--footer::after{background:linear-gradient(180deg,rgba(10,22,32,.2) 0%,rgba(10,22,32,.85) 60%,var(--bg) 100%)}
+@media (max-width:760px){.sek-foto--rechts{width:100%}.sek-foto--rechts img{opacity:.28}}
+.sek-foto--rechts img{opacity:.36}
+@media (max-width:760px){#ablauf .sek-foto img{opacity:.22}.sek-foto--rechts img{opacity:.2}}

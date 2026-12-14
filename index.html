@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="premium.css?v=202612060000">
 <link rel="stylesheet" href="seiten.css?v=202612060000">
 <link rel="stylesheet" href="stadion.css?v=202612060150">
-<link rel="stylesheet" href="v2.css?v=202612140946">
+<link rel="stylesheet" href="v2.css?v=202612141141">
 <script>/* 3D-Startseite: ruhige Ersatzversion bei „Bewegung reduzieren“, „Daten sparen“ oder wenn das 3D-Skript nicht startet */
 (function(d){try{var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,s=navigator.connection&&navigator.connection.saveData;if(m||s||/[?&]statisch\b/.test(location.search))d.classList.add("st-static");}catch(e){}
 setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.classList.add("st-static");},8000);})(document.documentElement);</script>
@@ -134,6 +134,7 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
     </div>
     <div class="cards cards-3">
       <div class="card">
+        <div class="card-foto"><img src="assets/fotos/d-linie.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"></div>
         <div class="mark"></div>
         <span class="card-tag">Kernangebot</span>
         <h3>Live-Wetten</h3>
@@ -145,6 +146,7 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
         </div>
       </div>
       <div class="card">
+        <div class="card-foto"><img src="assets/fotos/d-lichter.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"></div>
         <div class="mark"></div>
         <span class="card-tag">Im Abo enthalten</span>
         <h3>Money Race</h3>
@@ -152,6 +154,7 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
         <div class="viz" aria-hidden="true"><div class="slots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="viz-cap" style="margin-top:10px"><span>1 offener Tipp · 0 parallel</span></div></div>
       </div>
       <div class="card">
+        <div class="card-foto"><img src="assets/fotos/d-netz.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"></div>
         <div class="mark"></div>
         <span class="card-tag">Täglich</span>
         <h3>Einzelspiele zum Kombinieren</h3>
@@ -213,7 +216,8 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
   </div>
 </section>
 
-<section id="ablauf">
+<section id="ablauf" class="mit-foto">
+  <div class="sek-foto" aria-hidden="true"><img src="assets/fotos/d-rasen.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Ablauf</span>
@@ -292,6 +296,7 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
 </section>
 
 <section id="saison" class="s-section">
+  <div class="foto-kopf" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/fotos/tribuene-hoch.webp"><img src="assets/fotos/tribuene-quer.webp" alt="" loading="lazy" decoding="async"></picture></div>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Saisonkalender</span>
@@ -324,7 +329,8 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
   </div>
 </section>
 
-<section class="about">
+<section class="about mit-foto">
+  <div class="sek-foto sek-foto--rechts" aria-hidden="true"><img src="assets/fotos/d-fahne.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap split">
     <div>
       <span class="eyebrow">Über uns</span>
@@ -342,7 +348,8 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
 
 <section id="risiko">
   <div class="wrap">
-    <div class="risk-box">
+    <div class="risk-box mit-foto">
+      <div class="sek-foto" aria-hidden="true"><img src="assets/fotos/nebel-quer.webp" alt="" loading="lazy" decoding="async"></div>
       <span class="eyebrow">Risikohinweis</span>
       <h2>Kein Spiel ohne Grenzen.</h2>
       <p>Sportwetten sind mit einem Verlustrisiko verbunden. Sportwetten Radar ist ein Analyse-Werkzeug — kein Finanz-, Anlage- oder Wettberater im rechtlichen Sinn. Setze niemals mehr ein, als du bereit bist zu verlieren. Dieses Angebot richtet sich ausschließlich an Personen ab 18 Jahren.</p>
@@ -355,7 +362,8 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
   </div>
 </section>
 
-<footer>
+<footer class="mit-foto">
+  <div class="sek-foto sek-foto--footer" aria-hidden="true"><img src="assets/fotos/d-sitze.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="footer-grid">
       <div>
