@@ -177,3 +177,11 @@ footer.mit-foto{overflow:hidden}
 /* Preise: Betrag und € nie getrennt, Größe folgt der Kachelbreite */
 .premium .price-amount{white-space:nowrap}
 @media (min-width:761px) and (max-width:1180px){.premium .price-amount{font-size:clamp(30px,3.4vw,40px)!important}}
+
+/* 12 · Flüssiges Scrollen (14.12.2026): kein Weichzeichner über der laufenden 3D-Szene,
+   bewegte Ebenen auf eigener Grafikebene */
+.st .nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(5,12,18,.9)!important}
+.sc-live,.szenen .btn-live,.sc-chip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.sc-live{background:rgba(7,18,26,.86)}.szenen .btn-live{background:rgba(7,18,26,.82)}
+.sc-chip,.sc-phone{will-change:transform,opacity;backface-visibility:hidden}
+#stadion{transform:translateZ(0)}
