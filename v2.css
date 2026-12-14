@@ -52,6 +52,7 @@ h1,h2,h3,
 /* ---------- 6 · Fotos ---------- */
 .foto-band{position:relative;display:flex;align-items:flex-end;min-height:88vh;min-height:88svh;background:#05101a;overflow:hidden;isolation:isolate}
 .foto-band picture,.foto-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.foto-band img{transform:scaleX(-1)}
 .foto-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg,#0a1620) 0%,rgba(7,18,26,.15) 22%,rgba(7,18,26,.2) 55%,rgba(7,18,26,.92) 88%,var(--bg,#0a1620) 100%)}
 .foto-band .wrap{padding-bottom:12vh;width:100%}
 .foto-band .fb-kicker{font-size:13px;font-weight:600;letter-spacing:.04em;color:#eaf3f8;text-shadow:0 1px 12px rgba(0,0,0,.6);display:inline-flex;align-items:center;gap:10px}
@@ -170,3 +171,9 @@ footer.mit-foto{overflow:hidden}
 .slip .c{width:16px;height:16px;border-radius:4px;border:1.5px solid #2ee6a6;background:rgba(46,230,166,.15);position:relative}
 .slip .c::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #2ee6a6;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (min-width:901px){.premium .cards-3>.card:first-child .card-foto{height:auto;min-height:150px;flex:1 1 150px}.premium .cards-3>.card:first-child>.viz{margin-top:0}}
+
+/* 11 · Unterseiten: Inhaltsverzeichnis bündig mit Kopfzeile und Überschrift (14.12.2026) */
+@media (min-width:1101px){.doc-layout{width:min(1072px,100% - 48px);grid-template-columns:220px minmax(0,1fr);gap:56px}}
+/* Preise: Betrag und € nie getrennt, Größe folgt der Kachelbreite */
+.premium .price-amount{white-space:nowrap}
+@media (min-width:761px) and (max-width:1180px){.premium .price-amount{font-size:clamp(30px,3.4vw,40px)!important}}

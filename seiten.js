@@ -8,8 +8,12 @@
   var bild;
   if (/^monatsbericht/.test(p)) bild = "mast";
   else if (/^(risikohinweis|verlustserien|warnsignale-spielsucht|budget-sportwetten-festlegen)$/.test(p)) bild = "nebel";
+  else if (p === "sportwetten-telegram") bild = "handy";
+  else if (p === "live-wetten-analyse") bild = "mast";
+  else if ({"ueber-1-5-tore":1,"live-wetten-ueber-unter":1,"tore-zweite-halbzeit":1}[p]) bild = {"ueber-1-5-tore":"ball","live-wetten-ueber-unter":"tor","tore-zweite-halbzeit":"platz"}[p];
+  else if ({"wissen":1,"rendite-erklaert":1,"erwartungswert-sportwetten":1,"quote-1-70-bedeutung":1,"lohnen-sich-live-wetten":1,"einzelwette-oder-kombiwette":1,"seriose-tippgeber-erkennen":1}[p]) bild = {"wissen":"tribuene","rendite-erklaert":"netz","erwartungswert-sportwetten":"flutlicht","quote-1-70-bedeutung":"regen","lohnen-sich-live-wetten":"rasen","einzelwette-oder-kombiwette":"eckfahne","seriose-tippgeber-erkennen":"sitze"}[p];
   else {
-    var reihe = ["netz", "rasen", "tribuene", "eckfahne", "flutlicht"], h = 0;
+    var reihe = ["netz", "rasen", "tribuene", "eckfahne", "flutlicht", "platz", "regen", "tor"], h = 0;
     for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
     bild = reihe[h % reihe.length];
   }
