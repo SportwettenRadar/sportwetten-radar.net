@@ -185,3 +185,12 @@ footer.mit-foto{overflow:hidden}
 .sc-live{background:rgba(7,18,26,.86)}.szenen .btn-live{background:rgba(7,18,26,.82)}
 .sc-chip,.sc-phone{will-change:transform,opacity;backface-visibility:hidden}
 #stadion{transform:translateZ(0)}
+
+/* 13 · Einzelspiele-Karte: echter Beispieltag mit Paarung, Wettart, Treffer/Fehlgriff (20.12.2026) */
+.slip li{grid-template-columns:22px minmax(0,1fr) auto 18px}
+.slip .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.slip .m b{font-weight:600;color:#dbe7ef}
+.slip .t{font-size:11px;font-weight:600;letter-spacing:.02em;color:#a3b7c6;border:1px solid rgba(150,185,208,.22);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.slip .c.x{border-color:#ef6a5c;background:rgba(239,106,92,.15)}
+.slip .c.x::after,.slip .c.x::before{content:"";position:absolute;left:6px;top:2px;width:2px;height:9px;background:#ef6a5c;border:0;transform:rotate(45deg)}
+.slip .c.x::before{transform:rotate(-45deg)}
