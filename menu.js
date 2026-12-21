@@ -7,7 +7,7 @@
   if (!btn || !panel || !grid) return;
 
   /* Wird vom Generator gepflegt (tools/seiten_generator.py, menu_neu): jüngste Erklärseite, nur im Menü hervorgehoben */
-  /*NEU-START*/ var NEU_SEITE = {"href": "break-even-quote-sportwetten.html", "text": "Break-even bei Sportwetten"}; /*NEU-ENDE*/
+  /*NEU-START*/ var NEU_SEITE = {"href": "expected-goals-xg-erklaert.html", "text": "Expected Goals (xG) erklärt"}; /*NEU-ENDE*/
 
   var inner = document.createElement("div");
   inner.className = "wrap site-menu-grid";
