@@ -57,15 +57,16 @@
   function monthName(key) { var p = key.split("-"); return MONATE[parseInt(p[1], 10) - 1] + " " + p[0]; }
   function dm(iso) { var p = iso.split("-"); return p[2] + "." + p[1] + "."; }
   function dmy(iso) { return dm(iso) + iso.slice(0, 4); }
+  /* Trefferquote als Text; bei 0 Wetten/Tipps ein Strich statt 0,0 % */
+  function pz(t, n) { return n > 0 ? de(t / n * 100, 1) + " %" : "–"; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function isNum(x) { return typeof x === "number"; }
 
   /* Kennzahlen klein unter der Kurve: Wetten, Treffer (mit Prozent), Ø-Quote. Eine Rendite gibt es nirgends. */
   function nums(L) {
-    var q = L.wetten > 0 ? L.treffer / L.wetten * 100 : 0;
     return '<dl class="trk-nums">' +
       '<div><dt>Wetten</dt><dd>' + L.wetten + '</dd></div>' +
-      '<div><dt>Treffer</dt><dd>' + L.treffer + ' <small>(' + de(q, 1) + ' %)</small></dd></div>' +
+      '<div><dt>Treffer</dt><dd>' + L.treffer + ' <small>(' + pz(L.treffer, L.wetten) + ')</small></dd></div>' +
       (isNum(L.quote) ? '<div><dt>Ø-Quote</dt><dd>' + de(L.quote, 2) + '</dd></div>' : '') +
     '</dl>';
   }
@@ -155,7 +156,7 @@
       var name = mn + (m.rueckrechnung ? "*" : "");
       var cls = m.monat === activeKey ? ' class="is-active"' : "";
       return '<tr' + cls + '><th scope="row"><a href="monatsbericht-' + m.monat + '.html">' + name + '</a></th>' +
-        '<td>' + L.wetten + '</td><td>' + L.treffer + ' (' + de(q, 1) + ' %)</td>' +
+        '<td>' + L.wetten + '</td><td>' + L.treffer + ' (' + pz(L.treffer, L.wetten) + ')</td>' +
         (mitQuote ? '<td>' + (isNum(L.quote) ? de(L.quote, 2) : "–") + '</td>' : '') +
         (mitVs ? '<td>' + (isNum(L.verlustserie) ? L.verlustserie : "–") + '</td>' : '') + '</tr>';
     }).join("");
@@ -172,7 +173,7 @@
   function tableEinzel() {
     var rows = data.slice().reverse().filter(function (m) { return m.einzelspiele && isNum(m.einzelspiele.tipps); }).map(function (m) {
       var E = m.einzelspiele, q = E.tipps > 0 ? E.treffer / E.tipps * 100 : 0;
-      return '<tr>' + monatsKurz(m, true) + '<td>' + E.tipps + '</td><td>' + E.treffer + ' (' + de(q, 1) + ' %)</td></tr>';
+      return '<tr>' + monatsKurz(m, true) + '<td>' + E.tipps + '</td><td>' + E.treffer + ' (' + pz(E.treffer, E.tipps) + ')</td></tr>';
     }).join("");
     if (!rows) return '<p class="trk-empty">Der erste Monatsbericht der Einzelspiele erscheint am 1. des kommenden Monats.</p>';
     return '<div class="trk-table-wrap"><table class="trk-table"><thead><tr><th>Monat</th><th>Tipps</th><th>Treffer</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
@@ -181,7 +182,7 @@
   function tableMR() {
     var rows = data.slice().reverse().filter(function (m) { return m.moneyrace && isNum(m.moneyrace.tipps); }).map(function (m) {
       var M = m.moneyrace, q = M.tipps > 0 ? M.treffer / M.tipps * 100 : 0;
-      return '<tr>' + monatsKurz(m, false) + '<td>' + M.tipps + '</td><td>' + M.treffer + ' (' + de(q, 1) + ' %)</td><td>' + (isNum(M.quote) ? de(M.quote, 2) : "–") +
+      return '<tr>' + monatsKurz(m, false) + '<td>' + M.tipps + '</td><td>' + M.treffer + ' (' + pz(M.treffer, M.tipps) + ')</td><td>' + (isNum(M.quote) ? de(M.quote, 2) : "–") +
         '</td><td>' + (isNum(M.verlustserie) ? M.verlustserie : "–") + '</td></tr>';
     }).join("");
     if (!rows) return '<p class="trk-empty">Der erste Money-Race-Monatsbericht erscheint am 1. Dezember 2026 (Money Race läuft seit 20.11.2026).</p>';
@@ -199,9 +200,8 @@
 
   /* Einzelspiele: Kennzahlen (Tipps, Treffer mit Prozent), keine Ø-Quote */
   function numsEinzel(J) {
-    var q = J.tipps > 0 ? J.treffer / J.tipps * 100 : 0;
     return '<dl class="trk-nums"><div><dt>Tipps</dt><dd>' + J.tipps + '</dd></div>' +
-      '<div><dt>Treffer</dt><dd>' + J.treffer + ' <small>(' + de(q, 1) + ' %)</small></dd></div></dl>';
+      '<div><dt>Treffer</dt><dd>' + J.treffer + ' <small>(' + pz(J.treffer, J.tipps) + ')</small></dd></div></dl>';
   }
 
   var active = null; /* null = neuestes Jahr, sonst Jahreszahl als Text (Reiter auf der Startseite) */
@@ -209,7 +209,11 @@
   function letzte(list) { return list.slice(-MAX_JAHRE); }
   function jahrWahl(list) {
     var l = letzte(list);
-    return l.filter(function (x) { return String(x.jahr) === active; })[0] || l[l.length - 1];
+    var gew = l.filter(function (x) { return String(x.jahr) === active; })[0];
+    if (gew) return gew;
+    /* Ohne Auswahl: neuestes Jahr mit mindestens 100 Wetten/Tipps (Jahreswechsel: Vorjahr, bis das neue Jahr 100 erreicht) */
+    var voll = l.filter(function (x) { return (x.wetten != null ? x.wetten : x.tipps) >= 100; });
+    return voll.length ? voll[voll.length - 1] : l[l.length - 1];
   }
   /* Reiter je Angebot: erscheint, sobald es mindestens zwei Jahre gibt; zeigt das aktuelle und die zwei Vorjahre */
   function tabs(fixed, list) {
@@ -242,7 +246,7 @@
         hero = '<section class="trk-hero"><div class="trk-hero-head"><span class="trk-hero-title">Money Race · ab ' + dm(MJ.ab) + ' · Stand ' + dmy(MJ.stand) + '</span>' +
           (mfrei ? '<span class="trk-hero-sub">Trefferquote kumuliert' + (isNum(MJ.quote) ? ' · Ø-Quote ' + de(MJ.quote, 2) : '') + '</span>' : '') + '</div>' +
           (mfrei ? chart(mser, "Kumulierte Trefferquote Money Race je Tag im Jahr " + MJ.jahr + ", Stand " + de(mser[mser.length - 1].q, 1) + " Prozent", W, null, MJ.tipps, MJ.treffer) : '') +
-          '<dl class="trk-nums"><div><dt>Tipps</dt><dd>' + MJ.tipps + '</dd></div><div><dt>Treffer</dt><dd>' + MJ.treffer + ' <small>(' + de(mq, 1) + ' %)</small></dd></div>' +
+          '<dl class="trk-nums"><div><dt>Tipps</dt><dd>' + MJ.tipps + '</dd></div><div><dt>Treffer</dt><dd>' + MJ.treffer + ' <small>(' + pz(MJ.treffer, MJ.tipps) + ')</small></dd></div>' +
           (isNum(MJ.quote) ? '<div><dt>Ø-Quote</dt><dd>' + de(MJ.quote, 2) + '</dd></div>' : '') +
           (isNum(MJ.verlustserie) ? '<div><dt>Längste Verlustserie</dt><dd>' + MJ.verlustserie + '</dd></div>' : '') + '</dl>' +
           (mfrei ? '' : '<p class="trk-foot">Die Jahreskurve folgt, sobald das Jahr 100 Tipps hat.</p>') +
@@ -270,7 +274,7 @@
       if (m.moneyrace && isNum(m.moneyrace.tipps)) {
         var MM = m.moneyrace, mqq = MM.tipps > 0 ? MM.treffer / MM.tipps * 100 : 0;
         hero += teil("Money Race" + (MM.ab ? " · ab " + dm(MM.ab) : ""),
-          '<dl class="trk-nums"><div><dt>Tipps</dt><dd>' + MM.tipps + '</dd></div><div><dt>Treffer</dt><dd>' + MM.treffer + ' <small>(' + de(mqq, 1) + ' %)</small></dd></div>' +
+          '<dl class="trk-nums"><div><dt>Tipps</dt><dd>' + MM.tipps + '</dd></div><div><dt>Treffer</dt><dd>' + MM.treffer + ' <small>(' + pz(MM.treffer, MM.tipps) + ')</small></dd></div>' +
           (isNum(MM.quote) ? '<div><dt>Ø-Quote</dt><dd>' + de(MM.quote, 2) + '</dd></div>' : '') +
           (isNum(MM.verlustserie) ? '<div><dt>Längste Verlustserie</dt><dd>' + MM.verlustserie + '</dd></div>' : '') + '</dl>');
       } else if (key >= "2026-11") {

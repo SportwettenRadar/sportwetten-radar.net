@@ -8,7 +8,9 @@
   // Kennzahlen-Leiste: erst ab 100 Live-Wetten im Jahr (wie die Jahreskurve)
   var box = document.querySelector("[data-hero-stats]");
   var jahre = (window.TRACKRECORD_JAHRE || []).slice().sort(function (a, b) { return a.jahr - b.jahr; });
-  var J = jahre.length ? jahre[jahre.length - 1] : null;
+  /* Jahreswechsel: neuestes Jahr mit mindestens 100 Live-Wetten (bis das neue Jahr 100 erreicht, bleibt das Vorjahr stehen) */
+  var vollJ = jahre.filter(function (x) { return x.wetten >= 100; });
+  var J = vollJ.length ? vollJ[vollJ.length - 1] : (jahre.length ? jahre[jahre.length - 1] : null);
   if (box && J && J.wetten >= 100 && J.quote > 0) {
     var tq = J.treffer / J.wetten * 100, be = 100 / J.quote;
     var ab = J.ab ? J.ab.split("-").reverse().slice(0, 2).join(".") + "." + J.ab.slice(0, 4) : "";
@@ -57,7 +59,7 @@
     set("[data-sc4-t]", String(J.treffer));
     set("[data-sc4-q]", de(q2, 2));
     set("[data-sc4-be]", de(be, 1) + " %");
-    if (J.stand) set("[data-sc4-stand]", "Stand " + J.stand.split("-").reverse().join(".") + ". ");
+    if (J.stand) set("[data-sc4-stand]", "Jahr " + J.jahr + ", Stand " + J.stand.split("-").reverse().join(".") + ". ");
     el.hidden = false;
   })();
 
