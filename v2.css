@@ -212,6 +212,6 @@ footer.mit-foto{overflow:hidden}
 .promo-start{margin-top:16px}
 .promo-start[hidden]{display:none}
 .legal-doc .q-teile li::before,.legal-doc .q-legende li::before,.q-teile li::before,.q-legende li::before{display:none!important}
-.legal-doc .q-teile li,.legal-doc .q-legende li,.q-legende li{padding-left:14px;border-bottom:0!important}
+.legal-doc .q-teile li{padding-left:14px}.legal-doc .q-legende li{border-bottom:0!important}
 .q-legende li{padding-left:0!important}
 .legal-doc ul.q-teile,.legal-doc ul.q-legende,ul.q-teile,ul.q-legende{padding-left:0}
