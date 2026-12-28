@@ -23,6 +23,19 @@
     return "* " + dm("2026-09-18") + "–" + dm(bis) + ": nachträglich berechnet, nicht live verschickt.";
   }
   var PFLICHT = "Verlustserien gehören dazu.";
+  /* Herkunft der Live-Wetten (Daniel, 28.12.2026): steht sichtbar direkt an Zahlen, Kurve, Monats- und Jahreswerten */
+  var Q_TEXT = { nachtraeglich: "Nachträglich berechnet. Die Regeln wurden auf diesen Daten entwickelt. Diese Wetten wurden so nicht versendet.",
+    mitschrift: "In Echtzeit festgehalten, überwiegend nicht als Tipp versendet.", live: "Live versendet." };
+  var Q_KURZ = { nachtraeglich: "nachträglich", mitschrift: "mitgeschrieben", live: "live" };
+  function chips(list) { return (list || []).map(function (t) { return '<span class="q-chip q-' + t.q + '">' + Q_KURZ[t.q] + '</span>'; }).join(""); }
+  function teileBlock(list) {
+    if (!list || !list.length) return "";
+    return '<ul class="q-teile">' + list.map(function (t) {
+      return '<li class="q-' + t.q + '"><div class="q-kopf"><span class="q-chip q-' + t.q + '">' + Q_KURZ[t.q] + '</span><span>' + dm(t.von) + '–' + dm(t.bis) + '</span></div>' +
+        '<div class="q-zahl">' + t.treffer + ' von ' + t.wetten + ' · ' + pz(t.treffer, t.wetten) + (isNum(t.quote) ? ' · Ø-Quote ' + de(t.quote, 2) : '') + '</div>' +
+        '<p>' + Q_TEXT[t.q] + '</p></li>';
+    }).join("") + '</ul>';
+  }
   var QUOTE_DEF = "Ø-Quote: Durchschnitt der Quoten aller gesetzten Live-Wetten im Zeitraum.";
   var BREAKEVEN = "Break-even: Ab dieser Trefferquote (100 ÷ Ø-Quote) gleichen Treffer und Fehlschläge sich aus.";
   var HINWEIS = "Eine Rendite zeigen wir nicht: Die Quote einer Meldung ist die Einstiegsquote, deine Rendite rechnest du mit deinen eigenen Wetten selbst.";
@@ -91,10 +104,21 @@
     var g = "";
     for (var v = lo; v <= hi; v += 5) {
       g += '<line class="trk-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>' +
-           '<text class="trk-ax" x="' + (W - R) + '" y="' + (Y(v) - 5).toFixed(1) + '" text-anchor="end">' + v + ' %</text>';
+           (v === lo && series.some(function (x) { return x.s; }) ? '' : '<text class="trk-ax" x="' + (W - R) + '" y="' + (Y(v) - 5).toFixed(1) + '" text-anchor="end">' + v + ' %</text>');
+    }
+    var mitQ = series.some(function (s) { return s.s; });
+    if (mitQ) {
+      var start = 0;
+      for (var a = 1; a <= n; a++) {
+        if (a < n && series[a].s === series[start].s) continue;
+        var x0 = start === 0 ? L : X(start - 0.5), x1 = a === n ? W - R : X(a - 0.5);
+        g += '<rect class="q-band q-' + series[start].s + '" x="' + x0.toFixed(1) + '" y="' + (H - B - 6) + '" width="' + Math.max(3, x1 - x0).toFixed(1) + '" height="6"/>';
+        if (x1 - x0 > 80) g += '<text class="trk-ax" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (H - B - 12) + '" text-anchor="middle">' + Q_KURZ[series[start].s] + '</text>';
+        start = a;
+      }
     }
     var li = -1;
-    for (var i = 0; i < n; i++) { if (!series[i].rr) { li = i; break; } }
+    for (var i = 0; !mitQ && i < n; i++) { if (!series[i].rr) { li = i; break; } }
     if (li > 0) {
       g += '<rect class="trk-live" x="' + X(li - 0.5).toFixed(1) + '" y="' + T + '" width="' + (W - R - X(li - 0.5)).toFixed(1) + '" height="' + (H - T - B) + '"/>' +
            '<text class="trk-ax trk-ax--live" x="' + (X(li - 0.5) - 5).toFixed(1) + '" y="' + (H - B - 30) + '" text-anchor="end">live</text>';
@@ -153,17 +177,23 @@
       var L = m.live, q = L.wetten > 0 ? L.treffer / L.wetten * 100 : 0;
       var mn = monthName(m.monat);
       if ((body.clientWidth || 640) < 480) mn = MONATE[parseInt(m.monat.slice(5), 10) - 1].slice(0, 3) + " " + m.monat.slice(2, 4);
-      var name = mn + (m.rueckrechnung ? "*" : "");
+      var name = mn + (m.rueckrechnung && !m.teile ? "*" : "");
       var cls = m.monat === activeKey ? ' class="is-active"' : "";
-      return '<tr' + cls + '><th scope="row"><a href="monatsbericht-' + m.monat + '.html">' + name + '</a></th>' +
+      return '<tr' + cls + '><th scope="row"><a href="monatsbericht-' + m.monat + '.html">' + name + '</a>' + (m.teile ? '<div class="q-chips">' + chips(m.teile) + '</div>' : '') + '</th>' +
         '<td>' + L.wetten + '</td><td>' + L.treffer + ' (' + pz(L.treffer, L.wetten) + ')</td>' +
         (mitQuote ? '<td>' + (isNum(L.quote) ? de(L.quote, 2) : "–") + '</td>' : '') +
         (mitVs ? '<td>' + (isNum(L.verlustserie) ? L.verlustserie : "–") + '</td>' : '') + '</tr>';
     }).join("");
     return '<div class="trk-table-wrap"><table class="trk-table"><thead><tr><th>Monat</th><th>Wetten</th><th>Treffer</th>' +
-      (mitQuote ? '<th>Ø-Quote</th>' : '') + (mitVs ? '<th>Verlustserie</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      (mitQuote ? '<th>Ø-Quote</th>' : '') + (mitVs ? '<th>Verlustserie</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + legende();
   }
 
+  function legende() {
+    var da = {};
+    data.forEach(function (m) { (m.teile || []).forEach(function (t) { da[t.q] = 1; }); });
+    var k = ["nachtraeglich", "mitschrift", "live"].filter(function (q) { return da[q]; });
+    return k.length ? '<ul class="q-legende">' + k.map(function (q) { return '<li><span class="q-chip q-' + q + '">' + Q_KURZ[q] + '</span> ' + Q_TEXT[q] + '</li>'; }).join("") + '</ul>' : '';
+  }
   function monatsKurz(m, stern) {
     var mn = monthName(m.monat);
     if ((body.clientWidth || 640) < 480) mn = MONATE[parseInt(m.monat.slice(5), 10) - 1].slice(0, 3) + " " + m.monat.slice(2, 4);
@@ -265,11 +295,11 @@
         numsEinzel(EJ) + '<p class="trk-foot">' + EINZEL_HINWEIS + '</p></section>';
     } else if (fixed) {
       var m = data.filter(function (x) { return x.monat === fixed; })[0] || data[data.length - 1];
-      key = m.monat; star = !!m.rueckrechnung;
+      key = m.monat; star = !!m.rueckrechnung && !m.teile;
       fnSeries = tage.filter(function (t) { return t.d.slice(0, 7) === key; });
       var teil = function (titel, inner) { return '<section class="trk-hero trk-hero--teil"><div class="trk-hero-head"><span class="trk-hero-title">' + titel + '</span></div>' + inner + '</section>'; };
       hero = '<section class="trk-hero"><div class="trk-hero-head"><span class="trk-hero-title">' + monthName(key) + (star ? '<sup class="trk-star">*</sup>' : '') + '</span></div>' +
-        '<p class="trk-teil-titel">Live-Wetten</p>' + nums(m.live) + '</section>';
+        '<p class="trk-teil-titel">Live-Wetten</p>' + nums(m.live) + teileBlock(m.teile) + '</section>';
       if (m.einzelspiele && isNum(m.einzelspiele.tipps)) hero += teil("Einzelspiele", numsEinzel(m.einzelspiele));
       if (m.moneyrace && isNum(m.moneyrace.tipps)) {
         var MM = m.moneyrace, mqq = MM.tipps > 0 ? MM.treffer / MM.tipps * 100 : 0;
@@ -288,7 +318,7 @@
         fnSeries = [];
       } else {
         var series = tage.filter(function (t) { return t.d.slice(0, 4) === String(J.jahr); });
-        star = !!J.rueckrechnung;
+        star = !!J.rueckrechnung && !J.teile;
         fnSeries = series;
         var ab = J.ab.slice(5) === "01-01" ? "" : " · ab " + dm(J.ab);
         var freigabe = series.length > 1;
@@ -297,14 +327,14 @@
           (star ? '<sup class="trk-star">*</sup>' : '') + '</span>' +
           (freigabe ? '<span class="trk-hero-sub">Trefferquote kumuliert' + (be ? ' · Break-even ' + de(be, 1) + ' % bei Ø-Quote ' + de(J.quote, 2) : '') + '</span>' : '') + '</div>' +
           (freigabe ? chart(series, "Kumulierte Trefferquote je Tag im Jahr " + J.jahr + ", Stand " + de(series[series.length - 1].q, 1) + " Prozent", W, be, J.wetten, J.treffer) : '') +
-          nums({ wetten: J.wetten, treffer: J.treffer, quote: J.quote }) +
+          nums({ wetten: J.wetten, treffer: J.treffer, quote: J.quote }) + teileBlock(J.teile) +
           (freigabe ? '' : '<p class="trk-foot">Die Jahreskurve folgt, sobald das Jahr 100 Live-Wetten hat.</p>') + '</section>';
         notes = series;
       }
     }
     if (liste) {
       /* Archiv: nur die Monatstabelle (mit längster Verlustserie), ohne Jahreskurve */
-      hero = ""; star = data.some(function (x) { return x.rueckrechnung; }); fnSeries = tage;
+      hero = ""; star = data.some(function (x) { return x.rueckrechnung && (modus !== "live" || !x.teile); }); fnSeries = tage;
     }
     body.innerHTML =
       (liste ? modusSchalter(false, false) : modusSchalter(!!fixed, liste) + tabs(!!fixed, modus === "mr" ? mrJahre : modus === "einzel" ? einzJahre : jahre)) + hero +

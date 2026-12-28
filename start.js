@@ -2,6 +2,11 @@
    Warteliste-Knöpfe zu „Jetzt Mitglied werden“ (Bot-Link, Buchung per /abo).
    Am 08.01.2027 fest in den HTML-Code übernehmen und diese Datei entfernen. */
 (function () {
+  /* Startangebot: sichtbar 08.01.2027 0:00 bis einschließlich 31.01.2027 (Berlin). Muss beim Festschreiben der Umschaltung erhalten bleiben. */
+  var box = document.querySelector("[data-startangebot]");
+  if (box) box.hidden = !(Date.now() >= Date.UTC(2027, 0, 7, 23) && Date.now() < Date.UTC(2027, 0, 31, 23));
+})();
+(function () {
   if (Date.now() < Date.UTC(2027, 0, 7, 23, 0, 0)) return;
   document.documentElement.classList.add("after-start");
   document.querySelectorAll(".cta-start").forEach(function (a) {
