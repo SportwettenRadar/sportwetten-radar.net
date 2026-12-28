@@ -16,11 +16,29 @@ window.TRACKRECORD = [
     monat: "2026-11",
     rueckrechnung: true,
     live: {
-      wetten: 133,
-      treffer: 74,
-      quote: 1.84,
-      verlustserie: 6
+      wetten: 206,
+      treffer: 135,
+      quote: 1.45,
+      verlustserie: 5
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-11-01",
+        bis: "2026-11-10",
+        wetten: 64,
+        treffer: 42,
+        quote: 1.45
+      },
+      {
+        q: "mitschrift",
+        von: "2026-11-12",
+        bis: "2026-11-30",
+        wetten: 142,
+        treffer: 93,
+        quote: 1.45
+      }
+    ],
     einzelspiele: {
       tipps: 112,
       treffer: 78
@@ -51,11 +69,21 @@ window.TRACKRECORD = [
     monat: "2026-10",
     rueckrechnung: true,
     live: {
-      wetten: 108,
-      treffer: 68,
-      quote: 1.86,
-      verlustserie: 7
+      wetten: 169,
+      treffer: 126,
+      quote: 1.47,
+      verlustserie: 3
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-10-01",
+        bis: "2026-10-31",
+        wetten: 169,
+        treffer: 126,
+        quote: 1.47
+      }
+    ],
     einzelspiele: {
       tipps: 141,
       treffer: 111
@@ -66,11 +94,21 @@ window.TRACKRECORD = [
     monat: "2026-09",
     rueckrechnung: true,
     live: {
-      wetten: 21,
-      treffer: 10,
-      quote: 1.87,
-      verlustserie: 6
+      wetten: 29,
+      treffer: 22,
+      quote: 1.49,
+      verlustserie: 2
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-09-18",
+        bis: "2026-09-29",
+        wetten: 29,
+        treffer: 22,
+        quote: 1.49
+      }
+    ],
     einzelspiele: {
       tipps: 49,
       treffer: 39
@@ -85,10 +123,12 @@ window.TRACKRECORD_WOCHEN = [
     monat: "2026-09",
     von: "2026-08-31",
     bis: "2026-09-06",
+    rueckrechnung: true,
     live: {
       wetten: 0,
       treffer: 0
     },
+    teile: [],
     einzelspiele: {
       tipps: 0,
       treffer: 0
@@ -98,10 +138,12 @@ window.TRACKRECORD_WOCHEN = [
     monat: "2026-09",
     von: "2026-09-07",
     bis: "2026-09-13",
+    rueckrechnung: true,
     live: {
       wetten: 0,
       treffer: 0
     },
+    teile: [],
     einzelspiele: {
       tipps: 0,
       treffer: 0
@@ -113,11 +155,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-09-20",
     rueckrechnung: true,
     live: {
-      wetten: 12,
-      treffer: 8,
-      quote: 1.89,
-      verlustserie: 2
+      wetten: 16,
+      treffer: 13,
+      quote: 1.47,
+      verlustserie: 1
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-09-18",
+        bis: "2026-09-20",
+        wetten: 16,
+        treffer: 13,
+        quote: 1.47
+      }
+    ],
     einzelspiele: {
       tipps: 29,
       treffer: 21
@@ -129,11 +181,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-09-27",
     rueckrechnung: true,
     live: {
-      wetten: 5,
-      treffer: 1,
-      quote: 1.84,
-      verlustserie: 4
+      wetten: 7,
+      treffer: 4,
+      quote: 1.51,
+      verlustserie: 2
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-09-23",
+        bis: "2026-09-26",
+        wetten: 7,
+        treffer: 4,
+        quote: 1.51
+      }
+    ],
     einzelspiele: {
       tipps: 15,
       treffer: 14
@@ -145,11 +207,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-10-04",
     rueckrechnung: true,
     live: {
-      wetten: 6,
-      treffer: 3,
-      quote: 1.89,
-      verlustserie: 2
+      wetten: 14,
+      treffer: 11,
+      quote: 1.5,
+      verlustserie: 1
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-09-28",
+        bis: "2026-10-04",
+        wetten: 14,
+        treffer: 11,
+        quote: 1.5
+      }
+    ],
     einzelspiele: {
       tipps: 21,
       treffer: 17
@@ -161,11 +233,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-10-11",
     rueckrechnung: true,
     live: {
-      wetten: 22,
-      treffer: 15,
-      quote: 1.89,
+      wetten: 31,
+      treffer: 19,
+      quote: 1.5,
       verlustserie: 3
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-10-05",
+        bis: "2026-10-11",
+        wetten: 31,
+        treffer: 19,
+        quote: 1.5
+      }
+    ],
     einzelspiele: {
       tipps: 27,
       treffer: 22
@@ -177,11 +259,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-10-18",
     rueckrechnung: true,
     live: {
-      wetten: 35,
-      treffer: 22,
-      quote: 1.86,
+      wetten: 47,
+      treffer: 38,
+      quote: 1.47,
       verlustserie: 3
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-10-12",
+        bis: "2026-10-18",
+        wetten: 47,
+        treffer: 38,
+        quote: 1.47
+      }
+    ],
     einzelspiele: {
       tipps: 34,
       treffer: 27
@@ -193,11 +285,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-10-25",
     rueckrechnung: true,
     live: {
-      wetten: 30,
-      treffer: 14,
-      quote: 1.85,
-      verlustserie: 7
+      wetten: 46,
+      treffer: 34,
+      quote: 1.45,
+      verlustserie: 3
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-10-19",
+        bis: "2026-10-25",
+        wetten: 46,
+        treffer: 34,
+        quote: 1.45
+      }
+    ],
     einzelspiele: {
       tipps: 34,
       treffer: 27
@@ -209,11 +311,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-11-01",
     rueckrechnung: true,
     live: {
-      wetten: 22,
-      treffer: 16,
-      quote: 1.86,
-      verlustserie: 2
+      wetten: 50,
+      treffer: 37,
+      quote: 1.48,
+      verlustserie: 3
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-10-26",
+        bis: "2026-11-01",
+        wetten: 50,
+        treffer: 37,
+        quote: 1.48
+      }
+    ],
     einzelspiele: {
       tipps: 35,
       treffer: 26
@@ -225,11 +337,21 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-11-08",
     rueckrechnung: true,
     live: {
-      wetten: 35,
-      treffer: 20,
-      quote: 1.85,
-      verlustserie: 5
+      wetten: 49,
+      treffer: 33,
+      quote: 1.44,
+      verlustserie: 4
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-11-02",
+        bis: "2026-11-08",
+        wetten: 49,
+        treffer: 33,
+        quote: 1.44
+      }
+    ],
     einzelspiele: {
       tipps: 35,
       treffer: 26
@@ -241,11 +363,29 @@ window.TRACKRECORD_WOCHEN = [
     bis: "2026-11-15",
     rueckrechnung: true,
     live: {
-      wetten: 14,
-      treffer: 8,
-      quote: 1.83,
+      wetten: 16,
+      treffer: 10,
+      quote: 1.48,
       verlustserie: 2
     },
+    teile: [
+      {
+        q: "nachtraeglich",
+        von: "2026-11-09",
+        bis: "2026-11-10",
+        wetten: 2,
+        treffer: 1,
+        quote: 1.48
+      },
+      {
+        q: "mitschrift",
+        von: "2026-11-12",
+        bis: "2026-11-15",
+        wetten: 14,
+        treffer: 9,
+        quote: 1.48
+      }
+    ],
     einzelspiele: {
       tipps: 12,
       treffer: 9
@@ -255,13 +395,22 @@ window.TRACKRECORD_WOCHEN = [
     monat: "2026-11",
     von: "2026-11-16",
     bis: "2026-11-22",
-    rueckrechnung: true,
     live: {
-      wetten: 43,
-      treffer: 25,
-      quote: 1.83,
-      verlustserie: 2
+      wetten: 54,
+      treffer: 39,
+      quote: 1.44,
+      verlustserie: 3
     },
+    teile: [
+      {
+        q: "mitschrift",
+        von: "2026-11-16",
+        bis: "2026-11-22",
+        wetten: 54,
+        treffer: 39,
+        quote: 1.44
+      }
+    ],
     einzelspiele: {
       tipps: 20,
       treffer: 13
@@ -291,13 +440,22 @@ window.TRACKRECORD_WOCHEN = [
     monat: "2026-11",
     von: "2026-11-23",
     bis: "2026-11-29",
-    rueckrechnung: true,
     live: {
-      wetten: 38,
-      treffer: 20,
-      quote: 1.86,
-      verlustserie: 3
+      wetten: 69,
+      treffer: 43,
+      quote: 1.44,
+      verlustserie: 5
     },
+    teile: [
+      {
+        q: "mitschrift",
+        von: "2026-11-23",
+        bis: "2026-11-29",
+        wetten: 69,
+        treffer: 43,
+        quote: 1.44
+      }
+    ],
     einzelspiele: {
       tipps: 35,
       treffer: 23
@@ -327,11 +485,21 @@ window.TRACKRECORD_WOCHEN = [
     von: "2026-11-30",
     bis: "2026-12-06",
     live: {
-      wetten: 51,
-      treffer: 23,
-      quote: 1.83,
-      verlustserie: 4
+      wetten: 53,
+      treffer: 32,
+      quote: 1.44,
+      verlustserie: 3
     },
+    teile: [
+      {
+        q: "mitschrift",
+        von: "2026-11-30",
+        bis: "2026-12-06",
+        wetten: 53,
+        treffer: 32,
+        quote: 1.44
+      }
+    ],
     einzelspiele: {
       tipps: 34,
       treffer: 28
@@ -361,11 +529,21 @@ window.TRACKRECORD_WOCHEN = [
     von: "2026-12-07",
     bis: "2026-12-13",
     live: {
-      wetten: 51,
-      treffer: 24,
-      quote: 1.6,
-      verlustserie: 7
+      wetten: 63,
+      treffer: 39,
+      quote: 1.44,
+      verlustserie: 4
     },
+    teile: [
+      {
+        q: "mitschrift",
+        von: "2026-12-07",
+        bis: "2026-12-13",
+        wetten: 63,
+        treffer: 39,
+        quote: 1.44
+      }
+    ],
     einzelspiele: {
       tipps: 35,
       treffer: 26
@@ -395,11 +573,21 @@ window.TRACKRECORD_WOCHEN = [
     von: "2026-12-14",
     bis: "2026-12-20",
     live: {
-      wetten: 26,
-      treffer: 17,
-      quote: 1.57,
-      verlustserie: 2
+      wetten: 39,
+      treffer: 27,
+      quote: 1.44,
+      verlustserie: 3
     },
+    teile: [
+      {
+        q: "mitschrift",
+        von: "2026-12-14",
+        bis: "2026-12-20",
+        wetten: 39,
+        treffer: 27,
+        quote: 1.44
+      }
+    ],
     einzelspiele: {
       tipps: 35,
       treffer: 28
@@ -429,11 +617,21 @@ window.TRACKRECORD_WOCHEN = [
     von: "2026-12-21",
     bis: "2026-12-27",
     live: {
-      wetten: 14,
-      treffer: 5,
-      quote: 1.58,
-      verlustserie: 3
+      wetten: 20,
+      treffer: 15,
+      quote: 1.47,
+      verlustserie: 1
     },
+    teile: [
+      {
+        q: "mitschrift",
+        von: "2026-12-21",
+        bis: "2026-12-27",
+        wetten: 20,
+        treffer: 15,
+        quote: 1.47
+      }
+    ],
     einzelspiele: {
       tipps: 21,
       treffer: 14
@@ -466,101 +664,105 @@ window.TRACKRECORD_WOCHEN_HINWEIS = "Wochenwerte veröffentlichen wir ab dem 5. 
 /* Kurve: kumulierte Trefferquote in % je Tag, je Kalenderjahr neu beginnend (d = Datum, q = Stand am Tagesende, rr = nur Logik für Fußnote/Hinterlegung).
    Ein Jahr erscheint erst ab 100 Live-Wetten. */
 window.TRACKRECORD_TAGE = [
-  {"d": "2026-09-29", "q": 47.6, "rr": true},
-  {"d": "2026-09-30", "q": 47.6, "rr": true},
-  {"d": "2026-10-01", "q": 47.6, "rr": true},
-  {"d": "2026-10-02", "q": 47.6, "rr": true},
-  {"d": "2026-10-03", "q": 52.2, "rr": true},
-  {"d": "2026-10-04", "q": 52.2, "rr": true},
-  {"d": "2026-10-05", "q": 50.0, "rr": true},
-  {"d": "2026-10-06", "q": 48.1, "rr": true},
-  {"d": "2026-10-07", "q": 48.1, "rr": true},
-  {"d": "2026-10-08", "q": 48.1, "rr": true},
-  {"d": "2026-10-09", "q": 51.7, "rr": true},
-  {"d": "2026-10-10", "q": 55.6, "rr": true},
-  {"d": "2026-10-11", "q": 60.0, "rr": true},
-  {"d": "2026-10-12", "q": 58.3, "rr": true},
-  {"d": "2026-10-13", "q": 58.8, "rr": true},
-  {"d": "2026-10-14", "q": 56.6, "rr": true},
-  {"d": "2026-10-15", "q": 59.6, "rr": true},
-  {"d": "2026-10-16", "q": 59.3, "rr": true},
-  {"d": "2026-10-17", "q": 63.0, "rr": true},
-  {"d": "2026-10-18", "q": 61.3, "rr": true},
-  {"d": "2026-10-19", "q": 60.2, "rr": true},
-  {"d": "2026-10-20", "q": 58.6, "rr": true},
-  {"d": "2026-10-21", "q": 58.9, "rr": true},
-  {"d": "2026-10-22", "q": 59.3, "rr": true},
-  {"d": "2026-10-23", "q": 58.5, "rr": true},
-  {"d": "2026-10-24", "q": 56.2, "rr": true},
-  {"d": "2026-10-25", "q": 57.3, "rr": true},
-  {"d": "2026-10-26", "q": 57.7, "rr": true},
-  {"d": "2026-10-27", "q": 59.1, "rr": true},
-  {"d": "2026-10-28", "q": 59.3, "rr": true},
-  {"d": "2026-10-29", "q": 58.8, "rr": true},
-  {"d": "2026-10-30", "q": 58.7, "rr": true},
-  {"d": "2026-10-31", "q": 60.5, "rr": true},
-  {"d": "2026-11-01", "q": 59.8, "rr": true},
-  {"d": "2026-11-02", "q": 59.4, "rr": true},
-  {"d": "2026-11-03", "q": 58.5, "rr": true},
-  {"d": "2026-11-04", "q": 58.1, "rr": true},
-  {"d": "2026-11-05", "q": 58.3, "rr": true},
-  {"d": "2026-11-06", "q": 57.9, "rr": true},
-  {"d": "2026-11-07", "q": 59.4, "rr": true},
-  {"d": "2026-11-08", "q": 59.3, "rr": true},
-  {"d": "2026-11-09", "q": 58.9, "rr": true},
-  {"d": "2026-11-10", "q": 58.9, "rr": true},
-  {"d": "2026-11-11", "q": 59.2, "rr": true},
-  {"d": "2026-11-12", "q": 59.2, "rr": true},
-  {"d": "2026-11-13", "q": 59.3, "rr": true},
-  {"d": "2026-11-14", "q": 59.3, "rr": true},
-  {"d": "2026-11-15", "q": 59.1, "rr": true},
-  {"d": "2026-11-16", "q": 59.3, "rr": true},
-  {"d": "2026-11-17", "q": 59.6, "rr": true},
-  {"d": "2026-11-18", "q": 59.8, "rr": true},
-  {"d": "2026-11-19", "q": 59.8, "rr": true},
-  {"d": "2026-11-20", "q": 60.0, "rr": true},
-  {"d": "2026-11-21", "q": 59.4, "rr": true},
-  {"d": "2026-11-22", "q": 58.9, "rr": true},
-  {"d": "2026-11-23", "q": 58.4, "rr": true},
-  {"d": "2026-11-24", "q": 58.1, "rr": true},
-  {"d": "2026-11-25", "q": 58.3, "rr": true},
-  {"d": "2026-11-26", "q": 58.6, "rr": true},
-  {"d": "2026-11-27", "q": 59.0, "rr": true},
-  {"d": "2026-11-28", "q": 58.9, "rr": true},
-  {"d": "2026-11-29", "q": 58.0, "rr": true},
-  {"d": "2026-11-30", "q": 58.0, "rr": true},
-  {"d": "2026-12-01", "q": 58.0, "rr": false},
-  {"d": "2026-12-02", "q": 58.4, "rr": false},
-  {"d": "2026-12-03", "q": 57.7, "rr": false},
-  {"d": "2026-12-04", "q": 56.7, "rr": false},
-  {"d": "2026-12-05", "q": 55.9, "rr": false},
-  {"d": "2026-12-06", "q": 55.9, "rr": false},
-  {"d": "2026-12-07", "q": 56.0, "rr": false},
-  {"d": "2026-12-08", "q": 55.8, "rr": false},
-  {"d": "2026-12-09", "q": 55.4, "rr": false},
-  {"d": "2026-12-10", "q": 55.5, "rr": false},
-  {"d": "2026-12-11", "q": 55.7, "rr": false},
-  {"d": "2026-12-12", "q": 55.4, "rr": false},
-  {"d": "2026-12-13", "q": 54.7, "rr": false},
-  {"d": "2026-12-14", "q": 54.6, "rr": false},
-  {"d": "2026-12-15", "q": 54.7, "rr": false},
-  {"d": "2026-12-16", "q": 54.9, "rr": false},
-  {"d": "2026-12-17", "q": 54.7, "rr": false},
-  {"d": "2026-12-18", "q": 54.7, "rr": false},
-  {"d": "2026-12-19", "q": 55.4, "rr": false},
-  {"d": "2026-12-20", "q": 55.4, "rr": false},
-  {"d": "2026-12-21", "q": 55.5, "rr": false},
-  {"d": "2026-12-22", "q": 55.3, "rr": false},
-  {"d": "2026-12-23", "q": 55.2, "rr": false},
-  {"d": "2026-12-24", "q": 55.2, "rr": false},
-  {"d": "2026-12-25", "q": 55.2, "rr": false},
-  {"d": "2026-12-26", "q": 55.0, "rr": false},
-  {"d": "2026-12-27", "q": 54.7, "rr": false}
+  {"d": "2026-09-25", "q": 76.2, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-09-26", "q": 73.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-09-27", "q": 73.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-09-28", "q": 75.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-09-29", "q": 75.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-09-30", "q": 75.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-01", "q": 73.3, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-02", "q": 73.3, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-03", "q": 75.8, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-04", "q": 75.7, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-05", "q": 75.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-06", "q": 73.2, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-07", "q": 71.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-08", "q": 71.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-09", "q": 72.3, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-10", "q": 67.8, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-11", "q": 69.1, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-12", "q": 68.6, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-13", "q": 70.1, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-14", "q": 69.6, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-15", "q": 71.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-16", "q": 73.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-17", "q": 75.2, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-18", "q": 73.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-19", "q": 74.6, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-20", "q": 73.8, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-21", "q": 73.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-22", "q": 73.8, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-23", "q": 74.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-24", "q": 73.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-25", "q": 73.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-26", "q": 73.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-27", "q": 74.3, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-28", "q": 74.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-29", "q": 75.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-30", "q": 75.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-10-31", "q": 74.7, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-01", "q": 73.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-02", "q": 74.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-03", "q": 73.6, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-04", "q": 72.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-05", "q": 72.6, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-06", "q": 71.9, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-07", "q": 72.0, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-08", "q": 72.7, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-09", "q": 72.4, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-10", "q": 72.5, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-11", "q": 72.5, "rr": true, "s": "nachtraeglich"},
+  {"d": "2026-11-12", "q": 72.6, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-13", "q": 72.5, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-14", "q": 72.5, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-15", "q": 72.1, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-16", "q": 72.3, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-17", "q": 72.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-18", "q": 72.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-19", "q": 72.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-20", "q": 72.3, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-21", "q": 72.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-22", "q": 72.1, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-23", "q": 71.8, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-24", "q": 71.9, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-25", "q": 72.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-26", "q": 71.8, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-27", "q": 72.0, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-28", "q": 71.5, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-29", "q": 70.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-11-30", "q": 70.0, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-01", "q": 69.9, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-02", "q": 70.1, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-03", "q": 69.8, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-04", "q": 69.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-05", "q": 69.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-06", "q": 69.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-07", "q": 69.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-08", "q": 69.2, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-09", "q": 69.1, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-10", "q": 68.9, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-11", "q": 69.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-12", "q": 68.7, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-13", "q": 68.3, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-14", "q": 68.5, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-15", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-16", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-17", "q": 68.6, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-18", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-19", "q": 68.3, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-20", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-21", "q": 68.5, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-22", "q": 68.5, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-23", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-24", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-25", "q": 68.4, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-26", "q": 68.7, "rr": false, "s": "mitschrift"},
+  {"d": "2026-12-27", "q": 68.6, "rr": false, "s": "mitschrift"}
 ];
 
 /* Kalenderjahre: Wetten, Treffer, Ø-Quote; keine Einsätze/Rendite. */
 window.TRACKRECORD_JAHRE = [
-  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-27", "wetten": 404, "treffer": 221, "quote": 1.79, "rueckrechnung": true}
+  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-27", "wetten": 574, "treffer": 394, "quote": 1.46, "rueckrechnung": true, "teile": [{"q": "nachtraeglich", "von": "2026-09-18", "bis": "2026-11-10", "wetten": 262, "treffer": 190, "quote": 1.47}, {"q": "mitschrift", "von": "2026-11-12", "bis": "2026-12-27", "wetten": 312, "treffer": 204, "quote": 1.44}]}
 ];
 
 /* Einzelspiele zum Kombinieren: kumulierte Trefferquote je Tag (ohne Quote) und Kalenderjahre (Tipps, Treffer). Ein Jahr erscheint erst ab 100 Tipps. */
