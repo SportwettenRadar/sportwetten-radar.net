@@ -60,6 +60,14 @@
     set("[data-sc4-q]", de(q2, 2));
     set("[data-sc4-be]", de(be, 1) + " %");
     if (J.stand) set("[data-sc4-stand]", "Jahr " + J.jahr + ", Stand " + J.stand.split("-").reverse().join(".") + ". ");
+    if (J.teile) {
+      var qt = { nachtraeglich: "Nachträglich berechnet. Die Regeln wurden auf diesen Daten entwickelt. Diese Wetten wurden so nicht versendet.",
+        mitschrift: "In Echtzeit festgehalten, überwiegend nicht als Tipp versendet.", live: "Live versendet." };
+      var kurz = function (i) { return i.split("-").reverse().slice(0, 2).join(".") + "."; };
+      var fnq = el.querySelector(".sc-fn");
+      if (fnq) fnq.textContent = J.teile.map(function (t) { return "* " + kurz(t.von) + "–" + kurz(t.bis) + " (" + t.treffer + " von " + t.wetten + "): " + qt[t.q]; }).join(" ") +
+        " Vergangene Ergebnisse sind kein Versprechen für die Zukunft.";
+    }
     el.hidden = false;
   })();
 

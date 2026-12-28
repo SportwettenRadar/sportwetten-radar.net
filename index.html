@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="premium.css?v=202612060000">
 <link rel="stylesheet" href="seiten.css?v=202612060000">
 <link rel="stylesheet" href="stadion.css?v=202612060150">
-<link rel="stylesheet" href="v2.css?v=202612200900">
+<link rel="stylesheet" href="v2.css?v=202612281430">
 <script>/* 3D-Startseite: ruhige Ersatzversion bei „Bewegung reduzieren“, „Daten sparen“ oder wenn das 3D-Skript nicht startet */
 (function(d){try{var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,s=navigator.connection&&navigator.connection.saveData;if(m||s||/[?&]statisch\b/.test(location.search))d.classList.add("st-static");}catch(e){}
 setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.classList.add("st-static");},8000);})(document.documentElement);</script>
@@ -113,7 +113,7 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
         <div data-sc4 hidden>
           <div class="sc-big"><span data-count="0" data-dec="1" data-sc4-tq>0</span><small> %</small></div>
           <div class="sc-kv"><div>Live-Wetten*<b data-count="0" data-sc4-w>0</b></div><div>Treffer<b data-sc4-t>0</b></div><div>Ø-Quote<b data-sc4-q>–</b></div><div class="w">Break-even<b data-sc4-be>–</b></div></div>
-          <p class="sc-fn">* <span data-sc4-stand></span>18.09.–30.11.2026 nachträglich berechnet, nicht live verschickt; ab 01.12.2026 jede verschickte Live-Wette. Vergangene Ergebnisse sind kein Versprechen für die Zukunft.</p>
+          <p class="sc-fn">* <span data-sc4-stand></span>Vergangene Ergebnisse sind kein Versprechen für die Zukunft.</p>
         </div>
         <a class="sc-more" href="#trackrecord">Alle Monate im Trackrecord ↓</a>
       </div>
@@ -193,11 +193,11 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
       </div>
     </div>
 
-    <p class="fineprint tr-beta">Beta-Phase: Wir verbessern die Auswertung laufend. Ab dem 01.12.2026 zählt jede verschickte Live-Wette.</p>
+    <p class="fineprint tr-beta">Beta-Phase: Wir verbessern die Auswertung laufend.</p>
 
     <div id="rendite" class="highlight-box tr-method">
       <h3>Trefferquote und Quote — offen gerechnet, nicht schöngerechnet</h3>
-      <p>Ab dem 01.12.2026 fließt jede versendete Live-Wette in die Auswertung ein — nichts wird im Nachhinein aussortiert. Der Zeitraum davor (18.09.–30.11.2026) ist nachträglich berechnet und wurde nicht live verschickt. Bei Money Race zählt jeder Tipp seit dem Start am 20.11.2026.</p>
+      <p>Die Live-Wetten-Zahlen haben drei Teile, die überall gekennzeichnet sind: nachträglich berechnet (18.09.–11.11.2026), in Echtzeit festgehalten (12.11.–27.12.2026) und live versendet (ab 28.12.2026). Sie zeigen die Auswahl nach den heutigen Kriterien. Bis zum 27.12.2026 versendete Tipps nach früheren Kriterien sind darin nicht vollständig enthalten. Bei Money Race zählt jeder Tipp seit dem Start am 20.11.2026.</p>
       <details class="method">
         <summary>So rechnen wir</summary>
         <ul class="fineprint">
@@ -234,7 +234,7 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
         <div class="step"><span class="n">02</span><div class="d"></div><h3>Daten &amp; Quoten</h3><p>Druckphasen, Torchancen und Marktquoten werden ausgewertet.</p></div>
         <div class="step"><span class="n">03</span><div class="d"></div><h3>Auswahl</h3><p>Gemeldet wird nur, was unsere Kriterien erfüllt.</p></div>
         <div class="step"><span class="n">04</span><div class="d"></div><h3>Meldung per Telegram</h3><p>Du erhältst die Live-Wette mit Quote und Spielstand.</p></div>
-        <div class="step"><span class="n">05</span><div class="d"></div><h3>Ergebnis wird offen</h3><p>Jede Wette zählt im Trackrecord. Nichts wird aussortiert.</p></div>
+        <div class="step"><span class="n">05</span><div class="d"></div><h3>Ergebnis wird offen</h3><p>Ab dem 28.12.2026 zählt jede versendete Live-Wette im Trackrecord.</p></div>
     </div>
   </div>
 </section>
@@ -289,6 +289,14 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
         <div><span class="promo-amount">34,95 €</span><span class="promo-unit">pro Monat danach</span></div>
       </div>
       <p>Nur für das Monatsabo, einmal je Telegram-Konto und nur für Neukunden. Voraussetzung: Eintrag in die Warteliste bis 8. Januar 2027. Gilt für die ersten 100 Buchungen ab 8. Januar 2027, längstens bis 31. März 2027. Monatlich kündbar. <span class="promo-howto" data-after="Gilt für alle, die sich bis zum 8. Januar 2027 eingetragen haben.">Eintragen: Bot öffnen, auf „Starten“ tippen und /eintragen senden.</span> Details in <a href="agb.html">§ 8 Abs. 6 der AGB</a>.</p>
+    </div>
+    <div class="promo promo-start" data-startangebot hidden>
+      <span class="eyebrow">Startangebot · 08.01.–31.01.2027</span>
+      <div class="promo-prices">
+        <div><span class="promo-amount">10 €</span><span class="promo-unit">im 1. Monat</span></div>
+        <div><span class="promo-amount">34,95 €</span><span class="promo-unit">pro Monat ab dem 2. Monat</span></div>
+      </div>
+      <p>Nur Monatsabo, nur für Neukunden, einmal je Telegram-Konto, nur für die ersten 100 Buchungen. Ohne Code. Jederzeit zum Ende des laufenden Abrechnungsmonats kündbar, auch im ersten Monat. Nicht mit dem Wartelisten-Angebot kombinierbar; dieses hat Vorrang. Details in <a href="agb.html">§ 8 Abs. 7 der AGB</a>.</p>
     </div>
     <div class="prices-foot">
       <a class="btn-primary btn-cta cta-start" href="https://t.me/KILivewetten_bot?start=warteliste" target="_blank" rel="noopener" data-after-href="https://t.me/KILivewetten_bot" data-after-text="Jetzt Mitglied werden →">Auf die Warteliste →<small class="pre-start">Buchbar ab 8. Januar 2027</small></a>
@@ -427,12 +435,12 @@ setTimeout(function(){if(!window.__stadion&&!d.classList.contains("st-ready"))d.
 </div>
 
 <script src="trackrecord-daten.js?v=202612281020"></script>
-<script src="trackrecord.js?v=202612230100"></script>
+<script src="trackrecord.js?v=202612281430"></script>
 <script src="saison.js?v=20261124"></script>
-<script src="start.js"></script>
+<script src="start.js?v=202612281430"></script>
 <script src="menu.js?v=4"></script>
 <script src="seiten.js?v=202612141330"></script>
-<script src="premium.js?v=202612230100"></script>
+<script src="premium.js?v=202612281430"></script>
 <script type="module" src="stadion.js?v=202612141400"></script>
 </body>
 </html>

@@ -194,3 +194,24 @@ footer.mit-foto{overflow:hidden}
 .slip .c.x{border-color:#ef6a5c;background:rgba(239,106,92,.15)}
 .slip .c.x::after,.slip .c.x::before{content:"";position:absolute;left:6px;top:2px;width:2px;height:9px;background:#ef6a5c;border:0;transform:rotate(45deg)}
 .slip .c.x::before{transform:rotate(-45deg)}
+
+/* §14 Herkunft der Live-Wetten (28.12.2026) */
+.q-chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;border:1px solid;white-space:nowrap}
+.q-chip.q-nachtraeglich{color:#f2c14e;border-color:#f2c14e}
+.q-chip.q-mitschrift{color:#9db4ff;border-color:#9db4ff}
+.q-chip.q-live{color:#2ee6a6;border-color:#2ee6a6}
+.q-band.q-nachtraeglich{fill:#f2c14e}.q-band.q-mitschrift{fill:#9db4ff}.q-band.q-live{fill:#2ee6a6}
+.q-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.q-teile{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.q-teile li{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;margin:0;text-align:left}
+.q-kopf{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-muted)}
+.q-zahl{margin-top:6px;font-weight:700;font-size:15px;color:var(--text)}
+.q-teile p{margin:6px 0 0!important;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.q-legende{list-style:none;margin:12px 0 0;padding:0;font-size:13px;color:var(--text-muted);display:grid;gap:6px;text-align:left}
+.q-legende li{margin:0}
+.promo-start{margin-top:16px}
+.promo-start[hidden]{display:none}
+.legal-doc .q-teile li::before,.legal-doc .q-legende li::before,.q-teile li::before,.q-legende li::before{display:none!important}
+.legal-doc .q-teile li,.legal-doc .q-legende li,.q-legende li{padding-left:14px;border-bottom:0!important}
+.q-legende li{padding-left:0!important}
+.legal-doc ul.q-teile,.legal-doc ul.q-legende,ul.q-teile,ul.q-legende{padding-left:0}
