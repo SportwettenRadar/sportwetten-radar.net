@@ -759,12 +759,13 @@ window.TRACKRECORD_TAGE = [
   {"d": "2026-12-26", "q": 68.7, "rr": false, "s": "mitschrift"},
   {"d": "2026-12-27", "q": 68.6, "rr": false, "s": "mitschrift"},
   {"d": "2026-12-28", "q": 68.7, "rr": false, "s": "live"},
-  {"d": "2026-12-29", "q": 68.6, "rr": false, "s": "live"}
+  {"d": "2026-12-29", "q": 68.6, "rr": false, "s": "live"},
+  {"d": "2026-12-30", "q": 68.5, "rr": false, "s": "live"}
 ];
 
 /* Kalenderjahre: Wetten, Treffer, Ø-Quote; keine Einsätze/Rendite. */
 window.TRACKRECORD_JAHRE = [
-  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-29", "wetten": 580, "treffer": 398, "quote": 1.46, "rueckrechnung": true, "teile": [{"q": "nachtraeglich", "von": "2026-09-18", "bis": "2026-11-10", "wetten": 262, "treffer": 190, "quote": 1.47}, {"q": "mitschrift", "von": "2026-11-12", "bis": "2026-12-27", "wetten": 312, "treffer": 204, "quote": 1.44}, {"q": "live", "von": "2026-12-28", "bis": "2026-12-29", "wetten": 6, "treffer": 4, "quote": 1.53}]}
+  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-30", "wetten": 585, "treffer": 401, "quote": 1.46, "rueckrechnung": true, "teile": [{"q": "nachtraeglich", "von": "2026-09-18", "bis": "2026-11-10", "wetten": 262, "treffer": 190, "quote": 1.47}, {"q": "mitschrift", "von": "2026-11-12", "bis": "2026-12-27", "wetten": 312, "treffer": 204, "quote": 1.44}, {"q": "live", "von": "2026-12-28", "bis": "2026-12-30", "wetten": 11, "treffer": 7, "quote": 1.48}]}
 ];
 
 /* Einzelspiele zum Kombinieren: kumulierte Trefferquote je Tag (ohne Quote) und Kalenderjahre (Tipps, Treffer). Ein Jahr erscheint erst ab 100 Tipps. */
@@ -870,10 +871,11 @@ window.TRACKRECORD_EINZEL_TAGE = [
   {"d": "2026-12-26", "q": 76.5, "rr": false},
   {"d": "2026-12-27", "q": 76.1, "rr": false},
   {"d": "2026-12-28", "q": 76.1, "rr": false},
-  {"d": "2026-12-29", "q": 76.4, "rr": false}
+  {"d": "2026-12-29", "q": 76.4, "rr": false},
+  {"d": "2026-12-30", "q": 76.4, "rr": false}
 ];
 window.TRACKRECORD_EINZEL_JAHRE = [
-  {"jahr": 2026, "ab": "2026-09-15", "stand": "2026-12-29", "tipps": 428, "treffer": 327, "rueckrechnung": true}
+  {"jahr": 2026, "ab": "2026-09-15", "stand": "2026-12-30", "tipps": 433, "treffer": 331, "rueckrechnung": true}
 ];
 
 /* Money Race (Kalendertag): kumulierte Trefferquote je Tag und Kalenderjahre (Tipps, Treffer, Ø-Quote). Ein Jahr erscheint erst ab 100 Tipps. Keine Euro, keine Rendite. */
@@ -916,8 +918,9 @@ window.TRACKRECORD_MR_TAGE = [
   {"d": "2026-12-26", "q": 74.6},
   {"d": "2026-12-27", "q": 74.8},
   {"d": "2026-12-28", "q": 74.3},
-  {"d": "2026-12-29", "q": 74.2}
+  {"d": "2026-12-29", "q": 74.2},
+  {"d": "2026-12-30", "q": 74.5}
 ];
 window.TRACKRECORD_MR_JAHRE = [
-  {"jahr": 2026, "ab": "2026-11-20", "stand": "2026-12-29", "tipps": 539, "treffer": 400, "quote": 1.29, "verlustserie": 3}
+  {"jahr": 2026, "ab": "2026-11-20", "stand": "2026-12-30", "tipps": 549, "treffer": 409, "quote": 1.29, "verlustserie": 3}
 ];
