@@ -817,7 +817,8 @@ window.TRACKRECORD_TAGE = [
 
 /* Kalenderjahre: Wetten, Treffer, Ø-Quote; keine Einsätze/Rendite. */
 window.TRACKRECORD_JAHRE = [
-  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-31", "wetten": 585, "treffer": 401, "quote": 1.46, "rueckrechnung": true, "teile": [{"q": "nachtraeglich", "von": "2026-09-18", "bis": "2026-11-10", "wetten": 262, "treffer": 190, "quote": 1.47}, {"q": "mitschrift", "von": "2026-11-12", "bis": "2026-12-27", "wetten": 312, "treffer": 204, "quote": 1.44}, {"q": "live", "von": "2026-12-28", "bis": "2026-12-30", "wetten": 11, "treffer": 7, "quote": 1.48}]}
+  {"jahr": 2026, "ab": "2026-09-18", "stand": "2026-12-31", "wetten": 585, "treffer": 401, "quote": 1.46, "rueckrechnung": true, "teile": [{"q": "nachtraeglich", "von": "2026-09-18", "bis": "2026-11-10", "wetten": 262, "treffer": 190, "quote": 1.47}, {"q": "mitschrift", "von": "2026-11-12", "bis": "2026-12-27", "wetten": 312, "treffer": 204, "quote": 1.44}, {"q": "live", "von": "2026-12-28", "bis": "2026-12-30", "wetten": 11, "treffer": 7, "quote": 1.48}]},
+  {"jahr": 2027, "ab": "2027-01-01", "stand": "2027-01-01", "wetten": 3, "treffer": 3, "quote": 1.43, "rueckrechnung": false, "teile": [{"q": "live", "von": "2027-01-01", "bis": "2027-01-01", "wetten": 3, "treffer": 3, "quote": 1.43}]}
 ];
 
 /* Einzelspiele zum Kombinieren: kumulierte Trefferquote je Tag (ohne Quote) und Kalenderjahre (Tipps, Treffer). Ein Jahr erscheint erst ab 100 Tipps. */
